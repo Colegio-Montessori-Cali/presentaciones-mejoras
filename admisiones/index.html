@@ -1,0 +1,1643 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Flujo de valor de admisiones | Colegio Bilingüe Montessori Cali</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --cbm-forest: #05502c;
+      --cbm-forest-deep: #03371e;
+      --cbm-emerald: #115232;
+      --cbm-emerald-soft: #1a7347;
+      --cbm-gold: #f5a623;
+      --cbm-gold-dark: #b87307;
+      --cbm-surface: #f8fafc;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--cbm-surface);
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    .hero-section {
+      background-color: #05502c;
+      background-image:
+        radial-gradient(circle at 86% 18%, rgba(245, 166, 35, 0.22) 0%, rgba(245, 166, 35, 0) 44%),
+        radial-gradient(circle at 10% 88%, rgba(26, 115, 71, 0.50) 0%, rgba(26, 115, 71, 0) 50%),
+        linear-gradient(135deg, #03371e 0%, #05502c 48%, #115232 100%);
+    }
+
+    .hero-grid-overlay {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    .crm-section {
+      background-color: #092417;
+      background-image: linear-gradient(180deg, #071d12 0%, #0b2b1b 100%);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .slide-section {
+      scroll-margin-top: 80px;
+    }
+
+    .vsm-node {
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .vsm-node:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 22px -8px rgba(5, 80, 44, 0.16);
+    }
+
+    .vsm-node.active-node {
+      border-color: #05502c;
+      box-shadow: 0 0 0 3px rgba(5, 80, 44, 0.16), 0 10px 22px -8px rgba(5, 80, 44, 0.2);
+      background-color: #f0fdf4;
+    }
+
+    .vsm-node-tobe.active-node {
+      border-color: #f5a623;
+      box-shadow: 0 0 0 3px rgba(245, 166, 35, 0.26), 0 10px 22px -8px rgba(5, 80, 44, 0.14);
+      background-color: #fffbeb;
+    }
+
+    .sawtooth-wait {
+      background: repeating-linear-gradient(
+        -45deg,
+        #fee2e2,
+        #fee2e2 6px,
+        #fef2f2 6px,
+        #fef2f2 12px
+      );
+      border-top: 3px solid #dc2626;
+    }
+
+    .sawtooth-va {
+      background-color: #dcfce7;
+      border-bottom: 3px solid #15803d;
+    }
+
+    .bar-fill {
+      transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nav-pill.active {
+      background-color: #05502c;
+      color: #ffffff;
+    }
+
+    .side-dot.active span.dot-circle {
+      background-color: #f5a623;
+      transform: scale(1.35);
+      box-shadow: 0 0 0 4px rgba(245, 166, 35, 0.28);
+    }
+
+    .kanban-scroll::-webkit-scrollbar {
+      height: 8px;
+    }
+    .kanban-scroll::-webkit-scrollbar-track {
+      background: rgba(148, 163, 184, 0.25);
+      border-radius: 999px;
+    }
+    .kanban-scroll::-webkit-scrollbar-thumb {
+      background: #64748b;
+      border-radius: 999px;
+    }
+    .kanban-scroll::-webkit-scrollbar-thumb:hover {
+      background: #f5a623;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-200 selection:text-emerald-950">
+
+  <!-- Barra superior de avance de lectura -->
+  <div class="fixed top-0 left-0 w-full h-1 bg-slate-200 z-50">
+    <div id="scroll-progress" class="h-full bg-gradient-to-r from-[#05502c] via-[#1a7347] to-[#f5a623] w-0 transition-all duration-150"></div>
+  </div>
+
+  <!-- Navegación superior fija -->
+  <header class="sticky top-1 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#portada" class="flex items-center gap-3 shrink-0">
+        <img src="data:image/webp;base64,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" alt="Colegio Bilingüe Montessori Cali" class="h-10 w-auto object-contain">
+        <div class="hidden sm:block border-l border-slate-300 pl-3">
+          <div class="text-xs font-bold uppercase tracking-wider text-[#05502c]">Admisiones</div>
+          <div class="text-xs text-slate-600">Mapa de flujo de valor</div>
+        </div>
+      </a>
+
+      <nav class="flex items-center gap-1 overflow-x-auto py-1" aria-label="Secciones">
+        <a href="#as-is" data-nav="as-is" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-100 whitespace-nowrap transition">01 Actual</a>
+        <a href="#mejoras" data-nav="mejoras" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-100 whitespace-nowrap transition">02 Mejoras</a>
+        <a href="#to-be" data-nav="to-be" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-100 whitespace-nowrap transition">03 Esperado</a>
+        <a href="#crm" data-nav="crm" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-100 whitespace-nowrap transition">04 CRM</a>
+        <a href="#metricas" data-nav="metricas" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-100 whitespace-nowrap transition">05 Métricas</a>
+        <a href="#recursos" data-nav="recursos" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-100 whitespace-nowrap transition">06 Recursos</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Indicador lateral de diapositivas (escritorio) -->
+  <aside class="hidden xl:flex fixed right-5 top-1/2 -translate-y-1/2 z-40 flex-col items-end gap-3" aria-label="Navegación lateral">
+    <a href="#portada" data-dot="portada" class="side-dot group flex items-center gap-2">
+      <span class="opacity-0 group-hover:opacity-100 bg-slate-900 text-white text-xs px-2.5 py-1 rounded-md transition whitespace-nowrap">Portada</span>
+      <span class="dot-circle w-2.5 h-2.5 rounded-full bg-slate-400 transition-all"></span>
+    </a>
+    <a href="#as-is" data-dot="as-is" class="side-dot group flex items-center gap-2">
+      <span class="opacity-0 group-hover:opacity-100 bg-slate-900 text-white text-xs px-2.5 py-1 rounded-md transition whitespace-nowrap">01. Flujo actual</span>
+      <span class="dot-circle w-2.5 h-2.5 rounded-full bg-slate-400 transition-all"></span>
+    </a>
+    <a href="#mejoras" data-dot="mejoras" class="side-dot group flex items-center gap-2">
+      <span class="opacity-0 group-hover:opacity-100 bg-slate-900 text-white text-xs px-2.5 py-1 rounded-md transition whitespace-nowrap">02. Mejoras</span>
+      <span class="dot-circle w-2.5 h-2.5 rounded-full bg-slate-400 transition-all"></span>
+    </a>
+    <a href="#to-be" data-dot="to-be" class="side-dot group flex items-center gap-2">
+      <span class="opacity-0 group-hover:opacity-100 bg-slate-900 text-white text-xs px-2.5 py-1 rounded-md transition whitespace-nowrap">03. Flujo esperado</span>
+      <span class="dot-circle w-2.5 h-2.5 rounded-full bg-slate-400 transition-all"></span>
+    </a>
+    <a href="#crm" data-dot="crm" class="side-dot group flex items-center gap-2">
+      <span class="opacity-0 group-hover:opacity-100 bg-slate-900 text-white text-xs px-2.5 py-1 rounded-md transition whitespace-nowrap">04. CRM</span>
+      <span class="dot-circle w-2.5 h-2.5 rounded-full bg-slate-400 transition-all"></span>
+    </a>
+    <a href="#metricas" data-dot="metricas" class="side-dot group flex items-center gap-2">
+      <span class="opacity-0 group-hover:opacity-100 bg-slate-900 text-white text-xs px-2.5 py-1 rounded-md transition whitespace-nowrap">05. Métricas</span>
+      <span class="dot-circle w-2.5 h-2.5 rounded-full bg-slate-400 transition-all"></span>
+    </a>
+    <a href="#recursos" data-dot="recursos" class="side-dot group flex items-center gap-2">
+      <span class="opacity-0 group-hover:opacity-100 bg-slate-900 text-white text-xs px-2.5 py-1 rounded-md transition whitespace-nowrap">06. Recursos</span>
+      <span class="dot-circle w-2.5 h-2.5 rounded-full bg-slate-400 transition-all"></span>
+    </a>
+  </aside>
+
+  <!-- ====================================================================== -->
+  <!-- PORTADA                                                                -->
+  <!-- ====================================================================== -->
+  <section id="portada" class="slide-section hero-section text-white relative overflow-hidden">
+    <div class="hero-grid-overlay absolute inset-0 pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center bg-white px-5 py-2.5 rounded-2xl shadow-lg">
+            <img src="data:image/webp;base64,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" alt="Colegio Bilingüe Montessori Cali" class="h-12 w-auto">
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-[#f5a623] text-slate-950 text-xs font-extrabold uppercase tracking-wider">Lean Value Stream Map</span>
+            <span class="px-3 py-1 rounded-full bg-white/15 border border-white/30 text-white text-xs font-semibold">Proceso de admisiones</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight text-white">
+            Mapa de flujo de valor y propuesta CRM para admisiones
+          </h1>
+
+          <p class="text-base sm:text-lg text-emerald-50/95 leading-relaxed max-w-2xl">
+            Revisión del proceso actual de admisiones, puntos de mejora, flujo esperado con seguimiento en CRM y recursos que necesita el colegio para bajar su tiempo interno de respuesta a <strong class="text-amber-300">5 días hábiles o menos</strong>, sin quitarle el trato cercano a las familias ni recortar los días de observación en aula.
+          </p>
+
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="#as-is" class="px-6 py-3 rounded-xl bg-[#f5a623] hover:bg-amber-400 text-slate-950 font-bold text-sm shadow-lg transition transform hover:-translate-y-0.5">
+              Ver flujo actual
+            </a>
+            <a href="#crm" class="px-6 py-3 rounded-xl bg-white/15 hover:bg-white/25 border border-white/40 text-white font-semibold text-sm transition">
+              Ver tablero CRM
+            </a>
+            <a href="#recursos" class="px-6 py-3 rounded-xl bg-emerald-950/50 hover:bg-emerald-950/70 border border-emerald-300/40 text-emerald-50 font-semibold text-sm transition">
+              Recursos necesarios
+            </a>
+          </div>
+        </div>
+
+        <!-- Tarjetas resumen en portada -->
+        <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="bg-[#032b17]/75 backdrop-blur-md border border-emerald-400/30 rounded-2xl p-5 shadow-lg">
+            <div class="text-xs font-bold text-emerald-200 uppercase tracking-wider">Meta interna del colegio</div>
+            <div class="text-3xl font-black text-[#f5a623] mt-2 tabular-nums">&le; 5 días</div>
+            <p class="text-xs text-emerald-50/90 mt-2 leading-relaxed">Desde que los padres completan sus documentos hasta la carta de decisión.</p>
+          </div>
+
+          <div class="bg-[#032b17]/75 backdrop-blur-md border border-emerald-400/30 rounded-2xl p-5 shadow-lg">
+            <div class="text-xs font-bold text-emerald-200 uppercase tracking-wider">Tiempo operativo del equipo</div>
+            <div class="text-3xl font-black text-emerald-300 mt-2 tabular-nums">-66%</div>
+            <p class="text-xs text-emerald-50/90 mt-2 leading-relaxed">De ~4.5 h a ~1.5 h manuales por aspirante al eliminar doble digitación y filtros repetitivos.</p>
+          </div>
+
+          <div class="bg-[#032b17]/75 backdrop-blur-md border border-emerald-400/30 rounded-2xl p-5 shadow-lg">
+            <div class="text-xs font-bold text-emerald-200 uppercase tracking-wider">Seguimiento y lista de espera</div>
+            <div class="text-3xl font-black text-white mt-2 tabular-nums">100%</div>
+            <p class="text-xs text-emerald-50/90 mt-2 leading-relaxed">Cada familia queda registrada en el CRM antes y después de revisar cupos en Google Sheets.</p>
+          </div>
+
+          <div class="bg-[#032b17]/75 backdrop-blur-md border border-emerald-400/30 rounded-2xl p-5 shadow-lg">
+            <div class="text-xs font-bold text-emerald-200 uppercase tracking-wider">Arranque seguro</div>
+            <div class="text-2xl font-black text-amber-300 mt-2">Fase 1: Borradores</div>
+            <p class="text-xs text-emerald-50/90 mt-2 leading-relaxed">El agente trabaja en horario laboral preparando textos que el operario revisa antes de enviar.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- 01. MAPA DE FLUJO DE VALOR ACTUAL (AS-IS)                              -->
+  <!-- ====================================================================== -->
+  <section id="as-is" class="slide-section py-16 md:py-20 border-b border-slate-200 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-bold uppercase tracking-wider mb-2">Sección 01 | Situación actual</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Mapa de flujo de valor actual (AS-IS)</h2>
+          <p class="text-sm text-slate-600 mt-1 max-w-3xl">
+            Así opera hoy el procedimiento de admisiones en 8 pasos. Selecciona cualquier paso para ver qué rol lo ejecuta, qué herramientas usa y dónde se generan esperas o retrabajos.
+          </p>
+        </div>
+        <div class="flex items-center gap-4 text-xs bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 shrink-0">
+          <div>
+            <span class="text-slate-500 block">Eficiencia de ciclo (PCE)</span>
+            <span class="text-lg font-black text-rose-700 tabular-nums">~6%</span>
+          </div>
+          <div class="border-l border-slate-300 pl-4">
+            <span class="text-slate-500 block">Tiempo total puerta a puerta</span>
+            <span class="text-lg font-black text-slate-900 tabular-nums">25 a 35 días*</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cabecera Lean: Origen - Control - Destino -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Cómo llegan las familias</div>
+          <div class="text-sm font-bold text-slate-900 mt-1">Voz a voz (principal), redes, web y carteles</div>
+          <p class="text-xs text-slate-600 mt-1">La demanda sube entre febrero y abril. Los cupos del siguiente año se proyectan entre junio y julio.</p>
+        </div>
+        <div class="rounded-xl border-2 border-[#05502c]/30 bg-emerald-50/70 p-4">
+          <div class="text-xs font-bold uppercase tracking-wider text-[#05502c]">Control actual de la información</div>
+          <div class="text-sm font-bold text-slate-900 mt-1">WhatsApp, Excel local, 2 Google Forms, correo y Phidias</div>
+          <p class="text-xs text-slate-600 mt-1">Los datos pasan de mano en mano entre herramientas desconectadas y no existe un tablero único de seguimiento.</p>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Entrega al siguiente proceso</div>
+          <div class="text-sm font-bold text-slate-900 mt-1">Asistencia Administrativa (Matrículas)</div>
+          <p class="text-xs text-slate-600 mt-1">Al aceptar el cupo, Secretaría copia los datos de contacto y los reenvía por correo para iniciar matrícula.</p>
+        </div>
+      </div>
+
+      <!-- Estaciones AS-IS -->
+      <div class="overflow-x-auto pb-3 kanban-scroll">
+        <div id="asis-grid" class="grid grid-cols-8 gap-3 min-w-[1160px]"></div>
+      </div>
+
+      <!-- Panel de detalle del paso seleccionado -->
+      <div id="asis-inspector" class="mt-5 rounded-2xl border-2 border-[#05502c]/25 bg-slate-50 p-6"></div>
+
+      <!-- Escalera de tiempos Lean (AS-IS) -->
+      <div class="mt-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm overflow-x-auto">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Línea de tiempos actual: esperas frente a trabajo directo</h3>
+          <div class="flex items-center gap-4 text-xs">
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-red-200 border border-red-500 inline-block"></span> Espera o cola</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-200 border border-emerald-600 inline-block"></span> Atención o evaluación directa</span>
+          </div>
+        </div>
+        <div class="grid grid-cols-8 gap-2 min-w-[960px] text-center text-xs font-mono tabular-nums">
+          <div>
+            <div class="sawtooth-wait py-1.5 rounded text-red-900 font-bold">Variable</div>
+            <div class="sawtooth-va py-1.5 rounded mt-1 text-emerald-950 font-bold">Continuo</div>
+            <div class="text-slate-600 mt-1 font-sans">1. Difusión</div>
+          </div>
+          <div>
+            <div class="sawtooth-wait py-1.5 rounded text-red-900 font-bold">2 - 6 h*</div>
+            <div class="sawtooth-va py-1.5 rounded mt-1 text-emerald-950 font-bold">15 min*</div>
+            <div class="text-slate-600 mt-1 font-sans">2. Filtro</div>
+          </div>
+          <div>
+            <div class="sawtooth-wait py-1.5 rounded text-red-900 font-bold">1 - 3 d*</div>
+            <div class="sawtooth-va py-1.5 rounded mt-1 text-emerald-950 font-bold">15 min*</div>
+            <div class="text-slate-600 mt-1 font-sans">3. Agenda</div>
+          </div>
+          <div>
+            <div class="sawtooth-wait py-1.5 rounded text-red-900 font-bold">3 - 7 d*</div>
+            <div class="sawtooth-va py-1.5 rounded mt-1 text-emerald-950 font-bold">60 min</div>
+            <div class="text-slate-600 mt-1 font-sans">4. Visita</div>
+          </div>
+          <div>
+            <div class="sawtooth-wait py-1.5 rounded text-red-900 font-bold">1 - 3 d*</div>
+            <div class="sawtooth-va py-1.5 rounded mt-1 text-emerald-950 font-bold">10 min*</div>
+            <div class="text-slate-600 mt-1 font-sans">5. Pago</div>
+          </div>
+          <div>
+            <div class="sawtooth-wait py-1.5 rounded text-red-900 font-bold">24 - 48 h*</div>
+            <div class="sawtooth-va py-1.5 rounded mt-1 text-emerald-950 font-bold">15 min*</div>
+            <div class="text-slate-600 mt-1 font-sans">6. Phidias</div>
+          </div>
+          <div>
+            <div class="sawtooth-wait py-1.5 rounded text-red-900 font-bold">9 - 16 d*</div>
+            <div class="sawtooth-va py-1.5 rounded mt-1 text-emerald-950 font-bold">2 - 3 días</div>
+            <div class="text-slate-600 mt-1 font-sans">7. Carga/Eval</div>
+          </div>
+          <div>
+            <div class="sawtooth-wait py-1.5 rounded text-red-900 font-bold">3 - 6 d*</div>
+            <div class="sawtooth-va py-1.5 rounded mt-1 text-emerald-950 font-bold">45 min*</div>
+            <div class="text-slate-600 mt-1 font-sans">8. CAD/Paso</div>
+          </div>
+        </div>
+        <p class="text-xs text-slate-600 mt-4 pt-3 border-t border-slate-100">
+          <strong>Sobre estos tiempos:</strong> Los 5 días hábiles de plazo para subir documentos y los 2 a 3 días de observación en aula salieron directamente del levantamiento con el equipo. Los valores con asterisco (*) son referencias estimadas porque ese tramo del audio tuvo cortes; se ajustarán con datos reales al iniciar el CRM.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- 02. MEJORAS IDENTIFICADAS                                              -->
+  <!-- ====================================================================== -->
+  <section id="mejoras" class="slide-section py-16 md:py-20 border-b border-slate-200 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold uppercase tracking-wider mb-2">Sección 02 | Puntos de mejora</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Mejoras identificadas</h2>
+          <p class="text-sm text-slate-600 mt-1 max-w-3xl">
+            Ocho cambios concretos sobre el proceso actual. Están pensados para trabajar en el computador del operario en horario laboral, empezando con borradores revisados por personas antes de automatizar envíos.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button onclick="filterKaizen('all', this)" class="kaizen-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-[#05502c] text-white transition">Todas (8)</button>
+          <button onclick="filterKaizen('fase1', this)" class="kaizen-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition">Fase 1: Borradores</button>
+          <button onclick="filterKaizen('fase2', this)" class="kaizen-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition">Fase 2: Integraciones</button>
+          <button onclick="filterKaizen('espera', this)" class="kaizen-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition">Bajan tiempos</button>
+        </div>
+      </div>
+
+      <div id="kaizen-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+      <!-- Temas aparte -->
+      <div class="mt-8 rounded-2xl border border-slate-300 bg-white p-5 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-[#05502c]">Otros temas para trabajar aparte</span>
+            <p class="text-xs text-slate-600 mt-1">
+              Asuntos que salieron en las reuniones pero pertenecen a otros procesos o a proyectos futuros:
+            </p>
+          </div>
+          <span class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold shrink-0">Fuera de este alcance</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-bold text-slate-900">Escuela de padres digital</div>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">Hoy son 3 o 4 conferencias presenciales o en vivo al año. Llevarla a un formato tipo curso en línea queda como proyecto independiente. En admisiones solo cabe invitar a familias admitidas si coincide alguna conferencia antes de septiembre.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-bold text-slate-900">Tarifas, descuentos y referidos</div>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">La diferencia entre el tope de Secretaría de Educación y la tarifa aplicada, los incentivos para grados con varios cupos libres y un posible programa de referidos son decisiones comerciales aparte.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-bold text-slate-900">Proceso de matrícula y evaluación crediticia</div>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">La revisión de vacunas, certificados médicos y contratos corresponde al flujo de Matrículas. Evaluar un reemplazo económico para el antiguo proveedor de score financiero se revisa con Administración.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- 03. MAPA DE FLUJO DE VALOR ESPERADO (TO-BE)                            -->
+  <!-- ====================================================================== -->
+  <section id="to-be" class="slide-section py-16 md:py-20 border-b border-slate-200 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-bold uppercase tracking-wider mb-2">Sección 03 | Propuesta objetivo</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Mapa de flujo de valor esperado (TO-BE)</h2>
+          <p class="text-sm text-slate-600 mt-1 max-w-3xl">
+            El proceso pasa de 8 pasos desconectados a <strong>5 etapas continuas</strong> ordenadas en el CRM. Separa lo que queda activo en la nube, lo que prepara el agente en el computador del operario y lo que decide el equipo del colegio.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2 text-xs">
+          <span class="px-3 py-1.5 rounded-lg bg-sky-50 border border-sky-200 text-sky-900 font-semibold">Activo 24/7 (Web / WA Business / Bold)</span>
+          <span class="px-3 py-1.5 rounded-lg bg-amber-50 border border-amber-300 text-amber-950 font-semibold">Agente local (Horario laboral / Borradores)</span>
+          <span class="px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-300 text-emerald-950 font-semibold">Equipo del colegio</span>
+        </div>
+      </div>
+
+      <!-- 5 etapas TO-BE -->
+      <div class="overflow-x-auto pb-3 kanban-scroll">
+        <div id="tobe-grid" class="grid grid-cols-5 gap-4 min-w-[1020px]"></div>
+      </div>
+
+      <!-- Inspector TO-BE -->
+      <div id="tobe-inspector" class="mt-5 rounded-2xl border-2 border-[#f5a623]/50 bg-amber-50/40 p-6"></div>
+
+      <!-- Explicación honesta de la meta de 5 días de Rectoría -->
+      <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 rounded-2xl border-2 border-[#05502c] bg-emerald-50/60 p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-[#05502c]">Meta de Rectoría: tiempo interno del colegio</span>
+            <span class="px-3 py-1 rounded-full bg-[#05502c] text-white text-xs font-extrabold tabular-nums">5 días hábiles o menos</span>
+          </div>
+          <p class="text-xs text-slate-700 leading-relaxed mb-4">
+            Este tramo sí depende 100% del colegio. Se cuenta desde que la familia sube todos los documentos hasta que recibe la carta de decisión:
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center text-xs">
+            <div class="bg-white rounded-xl p-3 border border-emerald-200">
+              <div class="font-extrabold text-[#05502c]">Días 1 a 3</div>
+              <div class="text-slate-900 mt-1 font-semibold">Evaluación en paralelo</div>
+              <div class="text-slate-600 mt-0.5">Observación en aula (2 a 3 días), revisión financiera y entrevista de psicología al mismo tiempo.</div>
+            </div>
+            <div class="bg-white rounded-xl p-3 border border-emerald-200">
+              <div class="font-extrabold text-[#05502c]">Día 4</div>
+              <div class="text-slate-900 mt-1 font-semibold">Revisión y decisión</div>
+              <div class="text-slate-600 mt-0.5">Rejilla digital en el CRM. Casos con 3 verdes pasan directo; casos con alertas van a comité CAD.</div>
+            </div>
+            <div class="bg-white rounded-xl p-3 border border-emerald-200">
+              <div class="font-extrabold text-[#05502c]">Día 5</div>
+              <div class="text-slate-900 mt-1 font-semibold">Envío de carta</div>
+              <div class="text-slate-600 mt-0.5">Secretaría revisa el borrador listo en el correo institucional y lo envía a la familia.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 rounded-2xl border border-amber-300 bg-amber-50/70 p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-amber-900">Tiempo que depende de la familia</span>
+              <span class="px-3 py-1 rounded-full bg-amber-200 text-amber-950 text-xs font-extrabold tabular-nums">5 a 9 días hábiles</span>
+            </div>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              Bajar todo el proceso de punta a punta a 5 días no es realista porque las familias necesitan días para coordinar la visita y pedir certificados en otros colegios o empresas. Por eso conviene medir los dos tiempos por separado.
+            </p>
+          </div>
+          <div class="mt-4 p-3 rounded-xl bg-white border border-amber-200 text-xs text-slate-700 leading-relaxed">
+            <strong class="text-[#05502c]">Cómo acortar esa espera:</strong> desde que confirman la visita se les comparte una guía sencilla con los documentos que van a necesitar si deciden aplicar, para que los vayan reuniendo antes del plazo de 5 días.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- 04. SECCIÓN CRM Y PIPELINE DE SEGUIMIENTO                              -->
+  <!-- ====================================================================== -->
+  <section id="crm" class="slide-section crm-section py-16 md:py-20 border-b border-emerald-950 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-[#f5a623] text-slate-950 text-xs font-extrabold uppercase tracking-wider mb-2">Sección 04 | Seguimiento de familias</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Tablero CRM del proceso de admisiones</h2>
+          <p class="text-sm text-emerald-100/90 mt-1 max-w-3xl">
+            Permite ver en qué punto va cada familia <strong>antes y después de validar cupos (Paso 2)</strong>. Haz clic en cualquier tarjeta para abrir la ficha del aspirante, ver los 3 conceptos de evaluación y revisar el borrador sugerido.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-emerald-500/40 text-amber-300 font-semibold">Cupos: Google Sheets</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-emerald-500/40 text-emerald-200 font-semibold">Fase 1: Borradores para revisión</span>
+        </div>
+      </div>
+
+      <!-- Zonas del pipeline -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3 mb-4 text-xs">
+        <div class="md:col-span-3 bg-amber-500/15 border border-amber-400/40 rounded-xl px-4 py-2.5 flex items-center justify-between gap-2">
+          <span class="font-bold text-amber-300">Antes del Paso 2</span>
+          <span class="text-amber-100">Ingreso y lista de espera</span>
+        </div>
+        <div class="md:col-span-9 bg-emerald-500/15 border border-emerald-400/40 rounded-xl px-4 py-2.5 flex items-center justify-between gap-2">
+          <span class="font-bold text-emerald-300">Después del Paso 2 (Con cupo confirmado)</span>
+          <span class="text-emerald-100">Visita &rarr; Seguimiento &rarr; Pago Bold &rarr; Phidias &rarr; Evaluaciones &rarr; Decisión &rarr; Matrícula</span>
+        </div>
+      </div>
+
+      <!-- Kanban interactivo -->
+      <div class="overflow-x-auto pb-4 kanban-scroll">
+        <div id="crm-kanban" class="flex gap-3 min-w-[1440px]"></div>
+      </div>
+
+      <!-- Ficha del aspirante -->
+      <div id="crm-lead-detail" class="mt-6 rounded-2xl bg-[#05180f] border border-emerald-700/60 p-6"></div>
+    </div>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- 05. MÉTRICAS DE DESEMPEÑO, COMPARACIÓN Y SIMULADOR                     -->
+  <!-- ====================================================================== -->
+  <section id="metricas" class="slide-section py-16 md:py-20 border-b border-slate-200 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="mb-8">
+        <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-bold uppercase tracking-wider mb-2">Sección 05 | Indicadores</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Métricas de desempeño y comparación</h2>
+        <p class="text-sm text-slate-600 mt-1 max-w-3xl">
+          Diferencia esperada entre el proceso actual y el propuesto, teniendo en cuenta que el agente corre en horario laboral y que los 2 a 3 días de observación en aula se mantienen intactos.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Barras comparativas -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5 space-y-5" id="kpi-bars-container"></div>
+
+          <div class="rounded-xl bg-amber-50 border border-amber-200 p-4 text-xs text-slate-700 space-y-2 leading-relaxed">
+            <div class="font-bold text-amber-950">Notas sobre estas cifras</div>
+            <p><strong>Horario del agente local:</strong> Como el agente funciona en el computador del operario (que se apaga en la noche), la atención asistida ocurre en horario laboral. Por fuera de horario, el formulario web y el mensaje automático de WhatsApp Business (desde Meta) reciben los datos para que estén listos al día siguiente.</p>
+            <p><strong>Cifras con asterisco (*):</strong> Son estimaciones de referencia mientras el CRM empieza a medir tiempos reales en el primer mes de uso.</p>
+          </div>
+        </div>
+
+        <!-- Simulador de carga operativa -->
+        <div class="lg:col-span-5 rounded-2xl border-2 border-[#05502c] bg-gradient-to-b from-emerald-50/70 to-white p-6 shadow-md">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h3 class="text-base font-extrabold text-slate-900">Simulador de carga operativa</h3>
+            <span class="px-2.5 py-1 rounded-full bg-[#05502c] text-white text-xs font-bold">Interactivo</span>
+          </div>
+          <p class="text-xs text-slate-600 mb-5 leading-relaxed">
+            Mueve el volumen de familias interesadas por mes (temporada baja frente a febrero-abril) para estimar cuántas horas recupera el equipo administrativo.
+          </p>
+
+          <div class="mb-5">
+            <div class="flex justify-between items-center text-xs font-bold mb-2">
+              <label for="lead-slider" class="text-slate-700">Familias interesadas por mes:</label>
+              <span id="lead-slider-val" class="px-2.5 py-1 rounded-lg bg-[#05502c] text-white tabular-nums">35 familias/mes</span>
+            </div>
+            <input id="lead-slider" type="range" min="10" max="80" step="5" value="35" class="w-full accent-[#05502c] cursor-pointer">
+            <div class="flex justify-between text-xs text-slate-500 mt-1">
+              <span>10 (Baja)</span>
+              <span>35 (Promedio)</span>
+              <span>80 (Pico Feb-Abr)</span>
+            </div>
+          </div>
+
+          <div class="mb-6">
+            <div class="text-xs font-bold text-slate-700 mb-2">Etapa de implementación:</div>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="sim-phase-1" onclick="setSimPhase(1)" class="px-3 py-2 rounded-xl text-xs font-bold bg-[#05502c] text-white transition">Fase 1: Borradores</button>
+              <button id="sim-phase-2" onclick="setSimPhase(2)" class="px-3 py-2 rounded-xl text-xs font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition">Fase 2: Automatizado</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-white rounded-xl border border-slate-200 p-4">
+              <div class="text-xs text-slate-600 font-semibold">Horas recuperadas / mes</div>
+              <div id="sim-hours" class="text-2xl font-black text-[#05502c] mt-1 tabular-nums">84 h</div>
+              <div class="text-xs text-slate-500 mt-0.5">Menos trabajo manual</div>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 p-4">
+              <div class="text-xs text-slate-600 font-semibold">Jornadas equivalentes</div>
+              <div id="sim-days" class="text-2xl font-black text-[#b87307] mt-1 tabular-nums">10.5 d</div>
+              <div class="text-xs text-slate-500 mt-0.5">Días de 8 h al mes</div>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 p-4">
+              <div class="text-xs text-slate-600 font-semibold">Familias en lista de espera</div>
+              <div id="sim-waitlist" class="text-2xl font-black text-slate-900 mt-1 tabular-nums">7 / mes</div>
+              <div class="text-xs text-slate-500 mt-0.5">Guardadas para futuro cupo</div>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 p-4">
+              <div class="text-xs text-slate-600 font-semibold">Tiempo interno objetivo</div>
+              <div id="sim-sla" class="text-2xl font-black text-emerald-700 mt-1 tabular-nums">5 - 6 d</div>
+              <div class="text-xs text-slate-500 mt-0.5">Con expediente completo</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- 06. RECURSOS NECESARIOS PARA LA IMPLEMENTACIÓN                         -->
+  <!-- ====================================================================== -->
+  <section id="recursos" class="slide-section py-16 md:py-20 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-[#05502c] text-white text-xs font-bold uppercase tracking-wider mb-2">Sección 06 | Requisitos</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Recursos necesarios para implementar</h2>
+          <p class="text-sm text-slate-600 mt-1 max-w-3xl">
+            Accesos, archivos y acuerdos internos que necesitamos para poner en marcha el nuevo flujo. Puedes marcar cada elemento conforme se confirme en reunión.
+          </p>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm min-w-[260px]">
+          <div class="flex justify-between items-center text-xs font-bold mb-2">
+            <span class="text-slate-600">Recursos listos</span>
+            <span id="readiness-pct" class="text-[#05502c] tabular-nums">0% (0/10)</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+            <div id="readiness-bar" class="h-full bg-gradient-to-r from-[#05502c] to-[#f5a623] w-0 transition-all duration-300"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-2 mb-6">
+        <button onclick="filterResources('all', this)" class="res-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-[#05502c] text-white transition">Todos (10)</button>
+        <button onclick="filterResources('fase1', this)" class="res-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition">Fase 1: Arranque</button>
+        <button onclick="filterResources('fase2', this)" class="res-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition">Fase 2: Integraciones</button>
+        <button onclick="filterResources('validacion', this)" class="res-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition">Por definir internamente</button>
+      </div>
+
+      <div id="resources-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </div>
+  </section>
+
+  <!-- Pie de página -->
+  <footer class="bg-white border-t border-slate-200 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <img src="data:image/webp;base64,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" alt="Colegio Bilingüe Montessori Cali" class="h-9 w-auto">
+        <div class="text-xs text-slate-600 border-l border-slate-300 pl-3">
+          Proceso de admisiones | Mapa de flujo de valor y CRM
+        </div>
+      </div>
+      <a href="#portada" class="text-xs font-bold text-[#05502c] hover:text-[#b87307] transition">Volver arriba &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- ====================================================================== -->
+  <!-- DATOS E INTERACTIVIDAD                                                 -->
+  <!-- ====================================================================== -->
+  <script>
+    // ---------- 01. FLUJO ACTUAL (AS-IS) ----------
+    const asIsStations = [
+      {
+        id: 1,
+        code: "PASO 1",
+        title: "Difusión y pauta",
+        role: "Dpto. de Comunicaciones",
+        ct: "Continuo",
+        wt: "Variable",
+        ca: "N/A",
+        systems: "Instagram, Facebook, sitio web y carteles exteriores",
+        inputs: "Fechas de Open House acordadas por el comité operativo",
+        outputs: "Familias interesadas que escriben al WhatsApp del colegio (la mayoría llega por recomendación)",
+        muda: "No hay presupuesto fijo mensual para pauta y las consultas no entran a un CRM donde se pueda medir conversión real."
+      },
+      {
+        id: 2,
+        code: "PASO 2",
+        title: "Filtro inicial y cupos",
+        role: "Secretaría Académica",
+        ct: "15 min*",
+        wt: "2 - 6 h*",
+        ca: "85%",
+        systems: "WhatsApp institucional y archivo Excel local de cupos",
+        inputs: "Mensaje inicial de los padres por chat",
+        outputs: "Revisión de vacante, envío de brochure de tarifas y enlace al formulario de Google",
+        muda: "Secretaría hace por chat las mismas preguntas del formulario. Si no hay cupo, se responde que no hay vacante y no queda lista de espera."
+      },
+      {
+        id: 3,
+        code: "PASO 3",
+        title: "Agenda y portería",
+        role: "Secretaría Académica",
+        ct: "15 min*",
+        wt: "1 - 3 días*",
+        ca: "80%",
+        systems: "Google Forms, Google Sheets y aviso manual a Portería",
+        inputs: "Formulario de registro y disponibilidad de la familia",
+        outputs: "Visita confirmada y anotación en Portería para el ingreso",
+        muda: "Coordinar horarios toma varios mensajes de ida y vuelta y el aviso a Portería depende de memoria y registros sueltos."
+      },
+      {
+        id: 4,
+        code: "PASO 4",
+        title: "Open House o recorrido",
+        role: "Dirección General / Secretaría Académica",
+        ct: "60 min",
+        wt: "3 - 7 días*",
+        ca: "70%",
+        systems: "Recorrido presencial por los ambientes del campus",
+        inputs: "Familia visitante anunciada en Portería",
+        outputs: "Explicación del modelo Montessori e invitación a comprar el formulario",
+        muda: "Cuando los padres dicen que lo van a pensar en casa, el seguimiento no es constante y varios interesados se pierden."
+      },
+      {
+        id: 5,
+        code: "PASO 5",
+        title: "Pago del formulario",
+        role: "Secretaría Académica / Comunicaciones",
+        ct: "10 min*",
+        wt: "1 - 3 días*",
+        ca: "60%",
+        systems: "Efectivo ($100.000 COP) o enlace permanente de Bold ($105.500 COP)",
+        inputs: "Decisión de la familia de iniciar la postulación",
+        outputs: "Foto del comprobante enviada por WhatsApp para validar el pago",
+        muda: "El enlace de Bold es genérico y no identifica al aspirante; toca revisar comprobantes a mano en el chat."
+      },
+      {
+        id: 6,
+        code: "PASO 6",
+        title: "Usuario en Phidias",
+        role: "Secretaría -> Soporte Técnico / TI",
+        ct: "15 min*",
+        wt: "24 - 48 h*",
+        ca: "95%",
+        systems: "Segundo Google Form, solicitud a TI y plataforma Phidias",
+        inputs: "Comprobante de pago y nuevo formulario con datos del estudiante",
+        outputs: "Usuario y clave de Phidias más video instructivo para la familia",
+        muda: "Se vuelven a pedir datos que los padres ya entregaron al inicio y el proceso se frena esperando que TI cree la cuenta."
+      },
+      {
+        id: 7,
+        code: "PASO 7",
+        title: "Documentos y evaluaciones",
+        role: "Familias, Administración, Psicología y Guías",
+        ct: "2 - 3 días",
+        wt: "9 - 16 días*",
+        ca: "55%",
+        systems: "Phidias, Zoom, rejilla de observación y revisión contable",
+        inputs: "Certificados escolares, soportes de ingresos, entrevista y visita del estudiante al aula",
+        outputs: "Tres conceptos por separado: financiero, psicológico y pedagógico",
+        muda: "Las familias suelen pedir más días para conseguir certificados; el estudio financiero es manual y las rejillas de varios docentes se consolidan a mano."
+      },
+      {
+        id: 8,
+        code: "PASO 8",
+        title: "Comité CAD y paso a matrícula",
+        role: "Comité CAD / Secretaría -> Matrículas",
+        ct: "45 min*",
+        wt: "3 - 6 días*",
+        ca: "75%",
+        systems: "Reunión de comité y correo admisiones@ hacia matriculas@",
+        inputs: "Informes sueltos de las tres áreas evaluadoras",
+        outputs: "Carta de decisión y correo a Matrículas con datos copiados del formulario",
+        muda: "Esperar reunión del comité retrasa casos sencillos y el paso a Matrículas se hace copiando y pegando datos a mano."
+      }
+    ];
+
+    let activeAsIsId = 2;
+
+    function renderAsIs() {
+      const grid = document.getElementById('asis-grid');
+      grid.innerHTML = asIsStations.map(st => `
+        <button onclick="selectAsIs(${st.id})" class="vsm-node text-left rounded-xl border-2 p-3.5 bg-white flex flex-col justify-between ${st.id === activeAsIsId ? 'active-node' : 'border-slate-200'}">
+          <div>
+            <div class="flex items-center justify-between gap-1 mb-1.5">
+              <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-xs font-bold">${st.code}</span>
+              <span class="text-xs font-bold ${st.ca === '55%' ? 'text-rose-600' : 'text-slate-500'}">${st.ca !== 'N/A' ? st.ca : ''}</span>
+            </div>
+            <div class="text-xs font-extrabold text-slate-900 leading-snug">${st.title}</div>
+            <div class="text-xs text-slate-600 mt-1">${st.role}</div>
+          </div>
+          <div class="mt-3 pt-2 border-t border-slate-100 space-y-1 text-xs tabular-nums">
+            <div class="flex justify-between"><span class="text-slate-500">Trabajo:</span><span class="font-bold text-emerald-700">${st.ct}</span></div>
+            <div class="flex justify-between"><span class="text-slate-500">Espera:</span><span class="font-bold text-rose-700">${st.wt}</span></div>
+          </div>
+        </button>
+      `).join('');
+
+      const cur = asIsStations.find(s => s.id === activeAsIsId);
+      document.getElementById('asis-inspector').innerHTML = `
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-slate-200">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-[#05502c]">${cur.code} | Detalle del paso actual</span>
+            <h3 class="text-lg font-extrabold text-slate-900 mt-0.5">${cur.title}</h3>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <span class="px-3 py-1 rounded-lg bg-white border border-slate-300 font-bold text-slate-700">Responsable: ${cur.role}</span>
+            <span class="px-3 py-1 rounded-lg bg-emerald-100 text-emerald-900 font-bold">Trabajo: ${cur.ct}</span>
+            <span class="px-3 py-1 rounded-lg bg-rose-100 text-rose-900 font-bold">Espera: ${cur.wt}</span>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4 text-xs leading-relaxed">
+          <div class="bg-white rounded-xl p-4 border border-slate-200">
+            <div class="font-bold text-slate-500 uppercase mb-1.5">Herramientas y entrada</div>
+            <p class="text-slate-800"><strong>Usa:</strong> ${cur.systems}</p>
+            <p class="text-slate-600 mt-1.5"><strong>Recibe:</strong> ${cur.inputs}</p>
+          </div>
+          <div class="bg-white rounded-xl p-4 border border-slate-200">
+            <div class="font-bold text-slate-500 uppercase mb-1.5">Qué entrega</div>
+            <p class="text-slate-800">${cur.outputs}</p>
+          </div>
+          <div class="bg-rose-50 rounded-xl p-4 border border-rose-200">
+            <div class="font-bold text-rose-800 uppercase mb-1.5">Fricción detectada</div>
+            <p class="text-rose-950">${cur.muda}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectAsIs(id) {
+      activeAsIsId = id;
+      renderAsIs();
+    }
+
+    // ---------- 02. MEJORAS IDENTIFICADAS ----------
+    const kaizenItems = [
+      {
+        id: "M1",
+        phase: "fase1",
+        tag: "espera",
+        phaseLabel: "Fase 1: Borradores",
+        muda: "Saturación en WhatsApp",
+        title: "Acceso directo al formulario inicial",
+        desc: "Publicar el formulario en la página web, en redes y con código QR en los carteles del colegio para que las familias no dependan de escribir primero por chat. Si escriben en la noche (cuando el computador está apagado), WhatsApp Business responde automáticamente con el enlace, dejando el chat abierto para dudas.",
+        impact: "Menos preguntas repetitivas y captura continua."
+      },
+      {
+        id: "M2",
+        phase: "fase1",
+        tag: "demanda",
+        phaseLabel: "Fase 1: Borradores",
+        muda: "Pérdida de interesados",
+        title: "Visibilidad en CRM y cupos en Google Sheets",
+        desc: "Pasar la matriz de cupos de Excel local a Google Sheets compartido y conectar cada familia al CRM desde el primer contacto. Si un grado está lleno, el lead pasa a lista de espera para avisarle cuando se abra vacante.",
+        impact: "Seguimiento claro antes y después del Paso 2."
+      },
+      {
+        id: "M3",
+        phase: "fase1",
+        tag: "espera",
+        phaseLabel: "Fase 1: Borradores",
+        muda: "Agenda y control de acceso",
+        title: "Propuestas de horario y listado diario a Portería",
+        desc: "Definir con Dirección General y Psicología si se habilitan horarios fijos o si el CRM prepara propuestas de franja para aprobación interna antes de escribirle a la familia. Generar un documento diario de visitas esperadas para Portería (por validar con operación).",
+        impact: "Orden en visitas sin quitar control a los encargados."
+      },
+      {
+        id: "M4",
+        phase: "fase1",
+        tag: "demanda",
+        phaseLabel: "Fase 1: Borradores",
+        muda: "Familias que se enfrían",
+        title: "Seguimiento post-visita en borradores",
+        desc: "Cuando una familia sale del recorrido sin decidir todavía, el sistema recuerda hacer seguimiento y deja redactado un borrador cercano para que Secretaría lo revise y lo envíe en un clic. Más adelante se puede automatizar.",
+        impact: "Recupera familias que están comparando colegios."
+      },
+      {
+        id: "M5",
+        phase: "fase2",
+        tag: "espera",
+        phaseLabel: "Fase 2: Integración",
+        muda: "Validación manual de pagos",
+        title: "Pago Bold con referencia y datos unificados",
+        desc: "Estandarizar el pago digital en Bold asociando el documento o código del aspirante para detectar el pago automáticamente sin pedir foto por WhatsApp (el efectivo queda como excepción manual). Pedir los datos faltantes de Phidias antes o en el pago para eliminar el segundo Google Form.",
+        impact: "Elimina un formulario completo y acelera el paso a Phidias."
+      },
+      {
+        id: "M6",
+        phase: "fase1",
+        tag: "espera",
+        phaseLabel: "Fase 1: Borradores",
+        muda: "Prórrogas por documentos",
+        title: "Aviso anticipado de documentos y recordatorios",
+        desc: "Desde que la familia agenda la visita, compartirle una lista clara de los documentos que va a necesitar si decide continuar (notas, carta laboral o renta, diagnósticos). Luego, enviar recordatorios suaves durante el plazo de carga.",
+        impact: "Reduce prórrogas y sube expedientes completos a la primera."
+      },
+      {
+        id: "M7",
+        phase: "fase1",
+        tag: "sobreproceso",
+        phaseLabel: "Fase 1: Borradores",
+        muda: "Informes sueltos",
+        title: "Rejilla de observación digital para guías",
+        desc: "Convertir el formato de observación en aula en un formulario corto de 3 minutos ligado al aspirante. Si lo observan varios docentes, sus notas llegan juntas a la ficha del CRM para que Coordinación y el comité las vean en un solo lugar.",
+        impact: "Elimina el cruce manual de formatos entre docentes y coordinadores."
+      },
+      {
+        id: "M8",
+        phase: "fase2",
+        tag: "espera",
+        phaseLabel: "Fase 1 y Fase 2",
+        muda: "Esperas de cierre y copiado",
+        title: "Aprobación directa (3 verdes) y paso a matrícula",
+        desc: "Los expedientes sin alertas (finanzas, psicología y pedagogía en verde) pasan a aprobación directa para cumplir la meta de 5 días; los casos con observaciones se revisan en comité CAD. Al aceptar cupo, los datos pasan a Matrículas sin copiar ni pegar.",
+        impact: "Acorta el cierre y evita errores de digitación."
+      }
+    ];
+
+    function renderKaizen(filter = 'all') {
+      const grid = document.getElementById('kaizen-grid');
+      const list = kaizenItems.filter(item => {
+        if (filter === 'all') return true;
+        return item.phase === filter || item.tag === filter;
+      });
+
+      grid.innerHTML = list.map(k => `
+        <div class="rounded-2xl bg-white border border-slate-200 p-5 shadow-sm hover:border-[#05502c] hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-[#05502c] text-white text-xs font-extrabold">${k.id}</span>
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold ${k.phase === 'fase1' ? 'bg-amber-100 text-amber-900' : 'bg-sky-100 text-sky-900'}">${k.phaseLabel}</span>
+            </div>
+            <div class="text-xs font-bold text-rose-700 uppercase tracking-wide mb-1">${k.muda}</div>
+            <h3 class="text-sm font-extrabold text-slate-900 leading-snug">${k.title}</h3>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">${k.desc}</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 text-xs font-semibold text-[#05502c]">
+            Resultado: ${k.impact}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterKaizen(type, btn) {
+      document.querySelectorAll('.kaizen-filter-btn').forEach(b => {
+        b.className = 'kaizen-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition';
+      });
+      btn.className = 'kaizen-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-[#05502c] text-white transition';
+      renderKaizen(type);
+    }
+
+    // ---------- 03. FLUJO ESPERADO (TO-BE) ----------
+    const toBeStations = [
+      {
+        id: 1,
+        code: "ETAPA 1",
+        title: "Ingreso directo, cupos y lista de espera",
+        layer: "Web 24/7 + Agente local",
+        layerColor: "bg-sky-100 text-sky-900",
+        role: "CRM, Google Sheets y Secretaría Académica",
+        time: "Captura inmediata | Respuesta < 30 min laboral",
+        summary: "Los padres llegan directo al formulario desde web, QR, redes o el mensaje automático de WhatsApp Business. Se valida cupo en Google Sheets y se registra lista de espera si no hay vacante.",
+        details: {
+          automation: "El formulario crea la ficha en el CRM antes del Paso 2. Fuera de horario laboral, WhatsApp Business entrega el enlace y la información básica sin necesitar el equipo encendido.",
+          human: "Secretaría responde dudas puntuales sobre pedagogía o neurodiversidad y revisa los borradores en horario laboral.",
+          artifact: "Familia registrada en CRM con cupo verificado en Google Sheets."
+        }
+      },
+      {
+        id: 2,
+        code: "ETAPA 2",
+        title: "Agenda validada, visita y guía de documentos",
+        layer: "Con revisión humana",
+        layerColor: "bg-amber-100 text-amber-950",
+        role: "Secretaría Académica y Dirección General",
+        time: "60 min de recorrido en campus",
+        summary: "Agenda validada con los encargados (o en horarios fijos si se aprueban), documento diario de visitas para Portería y envío anticipado de la lista de documentos.",
+        details: {
+          automation: "El CRM prepara el borrador de confirmación con la guía de documentos para ir reuniendo, genera el listado diario de Portería y agenda borradores de seguimiento si la familia queda pensando.",
+          human: "Dirección General o Secretaría aprueban la franja y atienden la visita dedicando todo el espacio a la familia.",
+          artifact: "Listado diario de Portería, guía anticipada y seguimiento activo."
+        }
+      },
+      {
+        id: 3,
+        code: "ETAPA 3",
+        title: "Pago Bold y habilitación en Phidias",
+        layer: "Integración Fase 2",
+        layerColor: "bg-sky-100 text-sky-900",
+        role: "Pasarela Bold y Soporte Técnico / TI",
+        time: "Mismo día (o < 5 min si Phidias tiene API)",
+        summary: "Los 2 o 3 datos faltantes para Phidias se recogen antes o en el pago. Bold confirma la transacción con referencia del aspirante y el efectivo queda solo como excepción manual.",
+        details: {
+          automation: "Al aprobarse el pago en Bold, el CRM cambia la etapa sin pedir pantallazo, elimina el segundo Google Form y dispara la creación en Phidias (por API si existe, o con acceso directo de Secretaría).",
+          human: "Secretaría marca manualmente únicamente los pagos recibidos en efectivo y revisa recordatorios de carga documental.",
+          artifact: "Aspirante habilitado en Phidias y carga documental guiada."
+        }
+      },
+      {
+        id: 4,
+        code: "ETAPA 4",
+        title: "Evaluación paralela en tablero único",
+        layer: "Meta interna: Días 1 a 3",
+        layerColor: "bg-emerald-100 text-emerald-950",
+        role: "Administración, Psicología, Coordinación y Guías",
+        time: "3 días hábiles (incluye 2 a 3 días de aula)",
+        summary: "Cuando la documentación está completa, se activan al tiempo Finanzas, Psicología y la observación en aula. Los guías llenan la rejilla digital en 3 minutos.",
+        details: {
+          automation: "El CRM avisa a las tres áreas a la vez y reúne en la misma ficha los resultados de la rejilla digital de todos los docentes que observaron al estudiante.",
+          human: "Administración valida capacidad financiera; Psicología hace la entrevista (agenda validada); Guías observan al estudiante y diligencian la rejilla digital.",
+          artifact: "Ficha única con los 3 semáforos listos para decisión."
+        }
+      },
+      {
+        id: 5,
+        code: "ETAPA 5",
+        title: "Decisión ágil o CAD y paso a matrícula",
+        layer: "Meta interna: Días 4 a 5",
+        layerColor: "bg-emerald-100 text-emerald-950",
+        role: "Rectoría, Comité CAD, Secretaría y Matrículas",
+        time: "2 días hábiles",
+        summary: "Casos con 3 semáforos en verde pasan a aprobación directa; casos con alertas se llevan a comité CAD. Borrador de carta en admisiones@ y paso directo a Matrículas.",
+        details: {
+          automation: "El agente deja listo el borrador de la carta en admisiones@montessoricali.edu.co. Cuando la familia acepta el cupo, el CRM notifica a Matrículas con toda la ficha sin copiar ni pegar.",
+          human: "Rectoría y comité deciden; Secretaría revisa y envía el correo; Asistencia Administrativa inicia matrícula sobre el mismo expediente.",
+          artifact: "Respuesta en 5 días hábiles internos y entrega limpia a Matrículas."
+        }
+      }
+    ];
+
+    let activeToBeId = 1;
+
+    function renderToBe() {
+      const grid = document.getElementById('tobe-grid');
+      grid.innerHTML = toBeStations.map(st => `
+        <button onclick="selectToBe(${st.id})" class="vsm-node vsm-node-tobe text-left rounded-2xl border-2 p-4 bg-white flex flex-col justify-between ${st.id === activeToBeId ? 'active-node' : 'border-slate-200'}">
+          <div>
+            <div class="flex items-center justify-between gap-1 mb-2">
+              <span class="px-2 py-0.5 rounded bg-[#05502c] text-white text-xs font-bold">${st.code}</span>
+            </div>
+            <span class="inline-block px-2 py-0.5 rounded-full text-xs font-bold ${st.layerColor} mb-2">${st.layer}</span>
+            <div class="text-sm font-extrabold text-slate-900 leading-snug">${st.title}</div>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">${st.summary}</p>
+          </div>
+          <div class="mt-3 pt-2 border-t border-slate-100 text-xs font-bold text-[#05502c]">
+            ${st.time}
+          </div>
+        </button>
+      `).join('');
+
+      const cur = toBeStations.find(s => s.id === activeToBeId);
+      document.getElementById('tobe-inspector').innerHTML = `
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-amber-200">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-800">${cur.code} | Detalle del flujo esperado</span>
+            <h3 class="text-lg font-extrabold text-slate-900 mt-0.5">${cur.title}</h3>
+          </div>
+          <span class="px-3 py-1.5 rounded-lg bg-white border border-amber-300 text-xs font-bold text-slate-800">Responsables: ${cur.role}</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4 text-xs leading-relaxed">
+          <div class="bg-white rounded-xl p-4 border border-slate-200">
+            <div class="font-bold text-sky-800 uppercase mb-1.5">Qué hace el sistema o agente</div>
+            <p class="text-slate-700">${cur.details.automation}</p>
+          </div>
+          <div class="bg-white rounded-xl p-4 border border-slate-200">
+            <div class="font-bold text-[#05502c] uppercase mb-1.5">Qué hace el equipo del colegio</div>
+            <p class="text-slate-700">${cur.details.human}</p>
+          </div>
+          <div class="bg-emerald-50 rounded-xl p-4 border border-emerald-200">
+            <div class="font-bold text-emerald-900 uppercase mb-1.5">Resultado de la etapa</div>
+            <p class="text-emerald-950 font-semibold">${cur.details.artifact}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectToBe(id) {
+      activeToBeId = id;
+      renderToBe();
+    }
+
+    // ---------- 04. CRM PIPELINE KANBAN ----------
+    const crmColumns = [
+      {
+        id: "entrante",
+        zone: "A",
+        title: "1. Lead entrante (Pre-Paso 2)",
+        leads: [
+          {
+            id: "ASP-109",
+            grade: "Prejardín",
+            origin: "WhatsApp Business (QR)",
+            quota: "Por validar en Google Sheets",
+            payment: "Sin iniciar",
+            fin: { status: "pending", text: "Pendiente" },
+            psi: { status: "pending", text: "Pendiente" },
+            ped: { status: "pending", text: "Pendiente" },
+            draft: "Borrador listo: Confirmar que hay cupo en Prejardín, compartir calendario y costos, y proponer dos opciones de horario para el recorrido en campus."
+          }
+        ]
+      },
+      {
+        id: "waitlist",
+        zone: "A",
+        title: "Lista de espera (Sin cupo)",
+        leads: [
+          {
+            id: "ASP-103",
+            grade: "Grado 7°",
+            origin: "Recomendación de familia",
+            quota: "Sin cupo actual (Google Sheets: 0)",
+            payment: "No aplica",
+            fin: { status: "pending", text: "En espera" },
+            psi: { status: "pending", text: "En espera" },
+            ped: { status: "pending", text: "En espera" },
+            draft: "Borrador listo: Informar que este año no hay vacante en Grado 7°, confirmar que quedaron en lista de espera y avisarles si se libera cupo o al abrir el siguiente ciclo."
+          }
+        ]
+      },
+      {
+        id: "agenda",
+        zone: "B",
+        title: "2. Agenda y visita campus",
+        leads: [
+          {
+            id: "ASP-106",
+            grade: "Jardín",
+            origin: "Formulario web directo",
+            quota: "Disponible (Sheets: 6)",
+            payment: "Después de visita",
+            fin: { status: "pending", text: "Guía enviada" },
+            psi: { status: "pending", text: "Pendiente" },
+            ped: { status: "pending", text: "Pendiente" },
+            draft: "Borrador listo: Confirmar recorrido aprobado por Dirección, adjuntar la guía anticipada de documentos e incluir a la familia en el listado diario de Portería."
+          }
+        ]
+      },
+      {
+        id: "seguimiento",
+        zone: "B",
+        title: "3. Post-visita (Seguimiento)",
+        leads: [
+          {
+            id: "ASP-102",
+            grade: "Grado 1°",
+            origin: "Instagram (Meta)",
+            quota: "Disponible (Sheets: 4)",
+            payment: "Enlace Bold enviado",
+            fin: { status: "pending", text: "Pendiente" },
+            psi: { status: "pending", text: "Pendiente" },
+            ped: { status: "pending", text: "Pendiente" },
+            draft: "Borrador día 4: Preguntar a la familia si quedaron dudas después del recorrido y reenviar el enlace de Bold con la referencia ASP-102 por si deciden continuar."
+          }
+        ]
+      },
+      {
+        id: "pago-carga",
+        zone: "B",
+        title: "4. Pago Bold y carga Phidias",
+        leads: [
+          {
+            id: "ASP-098",
+            grade: "Grado 4°",
+            origin: "Recomendación de familia",
+            quota: "Reservado (Sheets: 2)",
+            payment: "Aprobado en Bold ($105.500 COP)",
+            fin: { status: "pending", text: "Falta carta laboral" },
+            psi: { status: "pending", text: "Pendiente" },
+            ped: { status: "pending", text: "Notas cargadas" },
+            draft: "Borrador día 3: Recordar a la familia que solo falta subir la carta laboral en Phidias para agendar de inmediato la entrevista y la observación en aula."
+          }
+        ]
+      },
+      {
+        id: "evaluacion",
+        zone: "B",
+        title: "5. Evaluaciones (Días 1 a 3)",
+        leads: [
+          {
+            id: "ASP-094",
+            grade: "Grado 11°",
+            origin: "Exalumnos",
+            quota: "Disponible (Sheets: 3)",
+            payment: "Aprobado en Bold",
+            fin: { status: "green", text: "Viable" },
+            psi: { status: "green", text: "Favorable (Zoom)" },
+            ped: { status: "amber", text: "Día 2/3 en aula (Rejilla en curso)" },
+            draft: "Nota interna: Finanzas y Psicología están aprobados. Falta cerrar la rejilla de observación digital de los guías mañana para pasar a decisión."
+          }
+        ]
+      },
+      {
+        id: "cad",
+        zone: "B",
+        title: "6. Decisión directa o CAD",
+        leads: [
+          {
+            id: "ASP-091",
+            grade: "Transición",
+            origin: "Formulario web directo",
+            quota: "Disponible (Sheets: 5)",
+            payment: "Aprobado en Bold",
+            fin: { status: "green", text: "Viable" },
+            psi: { status: "green", text: "Favorable" },
+            ped: { status: "green", text: "Rejilla digital completa" },
+            draft: "Tres conceptos en verde (Día 4 del tiempo interno). Borrador de carta de aceptación listo en admisiones@montessoricali.edu.co para visto bueno y envío."
+          }
+        ]
+      },
+      {
+        id: "matricula",
+        zone: "B",
+        title: "7. Admitido a matrícula",
+        leads: [
+          {
+            id: "ASP-087",
+            grade: "Prejardín",
+            origin: "Recomendación de familia",
+            quota: "Descontado en Google Sheets",
+            payment: "Aprobado",
+            fin: { status: "green", text: "Aprobado" },
+            psi: { status: "green", text: "Aprobado" },
+            ped: { status: "green", text: "Aprobado" },
+            draft: "Cupo confirmado por la familia. Ficha enviada a matriculas@montessoricali.edu.co sin copiar datos a mano. Anotada invitación para la próxima conferencia de escuela de padres."
+          }
+        ]
+      }
+    ];
+
+    let selectedLeadId = "ASP-091";
+
+    function semaphoreBadge(item) {
+      if (item.status === 'green') return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 font-bold"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>${item.text}</span>`;
+      if (item.status === 'amber') return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 font-bold"><span class="w-2 h-2 rounded-full bg-amber-400"></span>${item.text}</span>`;
+      return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 text-emerald-100/80 font-semibold"><span class="w-2 h-2 rounded-full bg-slate-400"></span>${item.text}</span>`;
+    }
+
+    function renderCRM() {
+      const board = document.getElementById('crm-kanban');
+      board.innerHTML = crmColumns.map(col => `
+        <div class="w-52 shrink-0 rounded-xl bg-white/5 border ${col.zone === 'A' ? 'border-amber-400/40' : 'border-emerald-700/60'} p-3 flex flex-col gap-2.5">
+          <div class="text-xs font-bold text-emerald-50 leading-tight">${col.title}</div>
+          <div class="space-y-2">
+            ${col.leads.map(lead => `
+              <button onclick="selectLead('${lead.id}')" class="w-full text-left rounded-xl p-3 border transition ${lead.id === selectedLeadId ? 'bg-[#0e3a24] border-[#f5a623] ring-2 ring-[#f5a623]/35' : 'bg-[#04140c] border-emerald-800/80 hover:border-emerald-400'}">
+                <div class="flex items-center justify-between text-xs mb-1">
+                  <span class="font-mono font-bold text-[#f5a623]">${lead.id}</span>
+                  <span class="px-2 py-0.5 rounded bg-white/10 text-emerald-100 font-semibold">${lead.grade}</span>
+                </div>
+                <div class="text-xs text-emerald-100/80 truncate">${lead.origin}</div>
+                <div class="flex items-center gap-1.5 mt-2.5">
+                  <span title="Finanzas" class="w-2.5 h-2.5 rounded-full ${lead.fin.status === 'green' ? 'bg-emerald-400' : lead.fin.status === 'amber' ? 'bg-amber-400' : 'bg-slate-600'}"></span>
+                  <span title="Psicología" class="w-2.5 h-2.5 rounded-full ${lead.psi.status === 'green' ? 'bg-emerald-400' : lead.psi.status === 'amber' ? 'bg-amber-400' : 'bg-slate-600'}"></span>
+                  <span title="Pedagogía" class="w-2.5 h-2.5 rounded-full ${lead.ped.status === 'green' ? 'bg-emerald-400' : lead.ped.status === 'amber' ? 'bg-amber-400' : 'bg-slate-600'}"></span>
+                  <span class="text-xs text-emerald-200/80 ml-auto">Abrir &rarr;</span>
+                </div>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      let foundLead = null;
+      let foundCol = null;
+      crmColumns.forEach(c => {
+        c.leads.forEach(l => {
+          if (l.id === selectedLeadId) { foundLead = l; foundCol = c; }
+        });
+      });
+
+      document.getElementById('crm-lead-detail').innerHTML = `
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-emerald-800/80">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#f5a623]">Ficha del aspirante | ${foundCol.title}</span>
+            <h3 class="text-lg font-extrabold text-white mt-0.5">${foundLead.id} &middot; Postulante a ${foundLead.grade}</h3>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <span class="px-3 py-1 rounded-lg bg-white/10 border border-emerald-700 text-emerald-50">Origen: <strong>${foundLead.origin}</strong></span>
+            <span class="px-3 py-1 rounded-lg bg-white/10 border border-emerald-700 text-emerald-200">Cupo: <strong>${foundLead.quota}</strong></span>
+            <span class="px-3 py-1 rounded-lg bg-white/10 border border-emerald-700 text-amber-200">Pago: <strong>${foundLead.payment}</strong></span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mt-5 text-xs">
+          <div class="lg:col-span-6 space-y-3">
+            <div class="font-bold text-emerald-200 uppercase">Estado de evaluaciones (vista lista para comité CAD)</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="bg-white/5 border border-emerald-800 rounded-xl p-3">
+                <div class="text-emerald-200/80 mb-2 font-semibold">1. Financiero</div>
+                ${semaphoreBadge(foundLead.fin)}
+              </div>
+              <div class="bg-white/5 border border-emerald-800 rounded-xl p-3">
+                <div class="text-emerald-200/80 mb-2 font-semibold">2. Psicología</div>
+                ${semaphoreBadge(foundLead.psi)}
+              </div>
+              <div class="bg-white/5 border border-emerald-800 rounded-xl p-3">
+                <div class="text-emerald-200/80 mb-2 font-semibold">3. Rejilla digital</div>
+                ${semaphoreBadge(foundLead.ped)}
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 bg-[#0b2f1d] border border-emerald-600/60 rounded-xl p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="font-bold text-emerald-300 uppercase">Borrador sugerido (Fase 1)</span>
+                <span class="px-2 py-0.5 rounded bg-amber-400/20 text-amber-300 font-bold">Revisión humana antes de enviar</span>
+              </div>
+              <p class="text-emerald-50 leading-relaxed">${foundLead.draft}</p>
+            </div>
+            <div class="mt-3 pt-2 border-t border-emerald-700/60 text-emerald-200 font-semibold">
+              Secretaría revisa el texto en su computador y decide cuándo enviarlo.
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectLead(id) {
+      selectedLeadId = id;
+      renderCRM();
+    }
+
+    // ---------- 05. MÉTRICAS Y SIMULADOR ----------
+    const kpiComparisons = [
+      {
+        label: "Tiempo interno del colegio (desde documentos completos)",
+        asIs: "12 - 20 días*",
+        toBe: "5 días o menos",
+        asIsPct: 85,
+        toBePct: 26,
+        delta: "Meta Rectoría"
+      },
+      {
+        label: "Tiempo total puerta a puerta (incluye gestión familiar)",
+        asIs: "25 - 35 días*",
+        toBe: "10 - 14 días",
+        asIsPct: 92,
+        toBePct: 40,
+        delta: "-58%"
+      },
+      {
+        label: "Tiempo manual del equipo por aspirante",
+        asIs: "~4.5 horas*",
+        toBe: "~1.5 horas",
+        asIsPct: 90,
+        toBePct: 30,
+        delta: "-66%"
+      },
+      {
+        label: "Primera respuesta en horario laboral",
+        asIs: "2 - 6 horas*",
+        toBe: "15 - 30 min",
+        asIsPct: 85,
+        toBePct: 14,
+        delta: "8x más rápido"
+      },
+      {
+        label: "Creación de usuario en Phidias",
+        asIs: "24 - 48 horas*",
+        toBe: "Mismo día / < 5 min",
+        asIsPct: 88,
+        toBePct: 12,
+        delta: "-90%"
+      },
+      {
+        label: "Expedientes completos a la primera",
+        asIs: "~55%*",
+        toBe: "> 85%",
+        asIsPct: 55,
+        toBePct: 88,
+        delta: "+30 pts"
+      },
+      {
+        label: "Familias sin cupo guardadas en lista de espera",
+        asIs: "0% (solo chat)",
+        toBe: "100% en CRM",
+        asIsPct: 4,
+        toBePct: 100,
+        delta: "Registro total"
+      }
+    ];
+
+    function renderKPIs(animate = false) {
+      const container = document.getElementById('kpi-bars-container');
+      container.innerHTML = kpiComparisons.map(k => `
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-extrabold text-slate-900">${k.label}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 font-extrabold">${k.delta}</span>
+          </div>
+          <div class="space-y-1.5 text-xs tabular-nums">
+            <div class="flex items-center gap-3">
+              <span class="w-16 text-slate-500 font-semibold shrink-0">Actual</span>
+              <div class="flex-1 h-3 bg-slate-200 rounded-full overflow-hidden">
+                <div class="bar-fill h-full bg-rose-400 rounded-full" style="width: ${animate ? k.asIsPct : 0}%"></div>
+              </div>
+              <span class="w-32 text-right text-slate-600 font-semibold shrink-0">${k.asIs}</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="w-16 text-[#05502c] font-bold shrink-0">Esperado</span>
+              <div class="flex-1 h-3 bg-slate-200 rounded-full overflow-hidden">
+                <div class="bar-fill h-full bg-[#05502c] rounded-full" style="width: ${animate ? k.toBePct : 0}%"></div>
+              </div>
+              <span class="w-32 text-right text-[#05502c] font-extrabold shrink-0">${k.toBe}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    let simPhase = 1;
+    function updateSimulator() {
+      const leads = parseInt(document.getElementById('lead-slider').value, 10);
+      document.getElementById('lead-slider-val').textContent = `${leads} familias/mes`;
+
+      const hoursSavedPerLead = simPhase === 1 ? 2.4 : 3.0;
+      const totalHours = Math.round(leads * hoursSavedPerLead);
+      const workDays = (totalHours / 8).toFixed(1);
+      const waitlistSaved = Math.max(1, Math.round(leads * 0.2));
+
+      document.getElementById('sim-hours').textContent = `${totalHours} h`;
+      document.getElementById('sim-days').textContent = `${workDays} d`;
+      document.getElementById('sim-waitlist').textContent = `${waitlistSaved} / mes`;
+      document.getElementById('sim-sla').textContent = simPhase === 1 ? '5 - 6 d' : '≤ 5 d';
+    }
+
+    function setSimPhase(phase) {
+      simPhase = phase;
+      const p1 = document.getElementById('sim-phase-1');
+      const p2 = document.getElementById('sim-phase-2');
+      if (phase === 1) {
+        p1.className = 'px-3 py-2 rounded-xl text-xs font-bold bg-[#05502c] text-white transition';
+        p2.className = 'px-3 py-2 rounded-xl text-xs font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition';
+      } else {
+        p2.className = 'px-3 py-2 rounded-xl text-xs font-bold bg-[#05502c] text-white transition';
+        p1.className = 'px-3 py-2 rounded-xl text-xs font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition';
+      }
+      updateSimulator();
+    }
+
+    document.getElementById('lead-slider').addEventListener('input', updateSimulator);
+
+    // ---------- 06. RECURSOS NECESARIOS ----------
+    const resourcesData = [
+      {
+        id: "R1",
+        phase: "fase1",
+        validation: false,
+        title: "Google Sheets de cupos compartido",
+        owner: "Secretaría Académica y Coordinaciones",
+        purpose: "Subir el Excel local de cupos a Google Sheets para consultar vacantes por grado al día sin montar una base de datos aparte.",
+        criticality: "Fase 1"
+      },
+      {
+        id: "R2",
+        phase: "fase2",
+        validation: true,
+        title: "Acceso a Phidias (API o permisos directos)",
+        owner: "Soporte Técnico / TI",
+        purpose: "Confirmar si Phidias permite crear aspirantes por API. Si no, dar permisos directos a Secretaría Académica para quitar la espera con TI.",
+        criticality: "Por validar con TI"
+      },
+      {
+        id: "R3",
+        phase: "fase1",
+        validation: false,
+        title: "Tablero CRM con etapas antes y después del Paso 2",
+        owner: "Dirección y Tecnología",
+        purpose: "Configurar las columnas del proceso, la lista de espera y la ficha del aspirante con los tres conceptos de evaluación.",
+        criticality: "Fase 1"
+      },
+      {
+        id: "R4",
+        phase: "fase1",
+        validation: false,
+        title: "WhatsApp Business y formulario web directo",
+        owner: "Comunicaciones y Secretaría",
+        purpose: "Activar el mensaje de bienvenida o ausencia en WhatsApp Business (funciona aunque el PC esté apagado) y publicar el formulario en la web, redes y códigos QR.",
+        criticality: "Fase 1"
+      },
+      {
+        id: "R5",
+        phase: "fase2",
+        validation: true,
+        title: "Acceso a Bold con referencia por aspirante",
+        owner: "Administración y Comunicaciones",
+        purpose: "Revisar si Bold permite identificar al aspirante en el checkout y recibir aviso automático de pago aprobado (el efectivo sigue como confirmación manual).",
+        criticality: "Fase 2"
+      },
+      {
+        id: "R6",
+        phase: "fase1",
+        validation: false,
+        title: "Acceso a admisiones@ y matriculas@ en modo borrador",
+        owner: "Soporte Técnico / TI y Secretaría",
+        purpose: "Permitir que el agente guarde borradores de cartas, recordatorios y traspasos para que el operario los revise antes de enviar.",
+        criticality: "Fase 1"
+      },
+      {
+        id: "R7",
+        phase: "fase1",
+        validation: true,
+        title: "Reglas de agenda y listado diario de Portería",
+        owner: "Dirección General, Psicología y Operación",
+        purpose: "Acordar si habrá horarios fijos o propuestas validadas a mano para recorridos y entrevistas, y revisar cómo maneja Portería su lista diaria de visitas.",
+        criticality: "Por definir"
+      },
+      {
+        id: "R8",
+        phase: "fase1",
+        validation: false,
+        title: "Formato actual de rejilla de observación",
+        owner: "Coordinación Académica y Guías de Aula",
+        purpose: "Tomar el documento que usan hoy los guías en los 2 o 3 días de aula para convertirlo en un formulario digital corto conectado al CRM.",
+        criticality: "Fase 1"
+      },
+      {
+        id: "R9",
+        phase: "fase1",
+        validation: true,
+        title: "Tarifas vigentes, preguntas frecuentes, cartas y criterios financieros",
+        owner: "Rectoría, Administración y Contabilidad",
+        purpose: "Reunir los documentos oficiales actualizados para que los borradores, la guía anticipada de documentos y el análisis financiero usen siempre información verificada.",
+        criticality: "Fase 1"
+      },
+      {
+        id: "R10",
+        phase: "fase2",
+        validation: false,
+        title: "Acceso de lectura a Meta Business Suite",
+        owner: "Departamento de Comunicaciones",
+        purpose: "Cruzar el alcance de anuncios y publicaciones con las familias que realmente avanzan dentro del CRM.",
+        criticality: "Fase 2"
+      }
+    ];
+
+    const checkedResources = new Set();
+    let activeResFilter = 'all';
+
+    function renderResources() {
+      const grid = document.getElementById('resources-grid');
+      const filtered = resourcesData.filter(r => {
+        if (activeResFilter === 'all') return true;
+        if (activeResFilter === 'validacion') return r.validation;
+        return r.phase === activeResFilter;
+      });
+
+      grid.innerHTML = filtered.map(r => {
+        const isChecked = checkedResources.has(r.id);
+        return `
+          <div onclick="toggleResource('${r.id}')" class="cursor-pointer rounded-2xl border-2 p-5 transition flex items-start gap-4 ${isChecked ? 'bg-emerald-50/70 border-[#05502c]' : 'bg-white border-slate-200 hover:border-slate-400'}">
+            <div class="mt-0.5 w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 transition ${isChecked ? 'bg-[#05502c] border-[#05502c] text-white' : 'border-slate-300 bg-white'}">
+              ${isChecked ? '&#10003;' : ''}
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <span class="text-xs font-mono font-bold text-slate-500">${r.id} &middot; ${r.owner}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${r.validation ? 'bg-amber-100 text-amber-900' : r.phase === 'fase1' ? 'bg-emerald-100 text-emerald-900' : 'bg-sky-100 text-sky-900'}">${r.criticality}</span>
+              </div>
+              <h3 class="text-sm font-extrabold ${isChecked ? 'text-[#05502c] line-through' : 'text-slate-900'}">${r.title}</h3>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${r.purpose}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const pct = Math.round((checkedResources.size / resourcesData.length) * 100);
+      document.getElementById('readiness-pct').textContent = `${pct}% (${checkedResources.size}/${resourcesData.length})`;
+      document.getElementById('readiness-bar').style.width = `${pct}%`;
+    }
+
+    function toggleResource(id) {
+      if (checkedResources.has(id)) checkedResources.delete(id);
+      else checkedResources.add(id);
+      renderResources();
+    }
+
+    function filterResources(filter, btn) {
+      activeResFilter = filter;
+      document.querySelectorAll('.res-filter-btn').forEach(b => {
+        b.className = 'res-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition';
+      });
+      btn.className = 'res-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-[#05502c] text-white transition';
+      renderResources();
+    }
+
+    // ---------- PROGRESO, ANIMACIONES Y NAVEGACIÓN ACTIVA ----------
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+      document.getElementById('scroll-progress').style.width = `${progress}%`;
+    });
+
+    let kpiAnimated = false;
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          if (entry.target.closest('#metricas') && !kpiAnimated) {
+            kpiAnimated = true;
+            setTimeout(() => renderKPIs(true), 120);
+          }
+        }
+      });
+    }, { threshold: 0.01, rootMargin: '0px 0px 140px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          document.querySelectorAll('.nav-pill').forEach(a => {
+            a.classList.toggle('active', a.getAttribute('data-nav') === id);
+          });
+          document.querySelectorAll('.side-dot').forEach(d => {
+            d.classList.toggle('active', d.getAttribute('data-dot') === id);
+          });
+        }
+      });
+    }, { rootMargin: '-25% 0px -60% 0px' });
+
+    document.querySelectorAll('section[id]').forEach(sec => sectionObserver.observe(sec));
+
+    // Renderizado inicial
+    renderAsIs();
+    renderKaizen('all');
+    renderToBe();
+    renderCRM();
+    renderKPIs(true);
+    updateSimulator();
+    renderResources();
+  </script>
+</body>
+</html>
