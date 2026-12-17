@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Portal de entregables | Colegio Bilingüe Montessori Cali</title>
+  <title>Tablero de implementación y entregables | Colegio Bilingüe Montessori Cali</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     :root {
@@ -39,60 +39,164 @@
       background-size: 40px 40px;
     }
 
+    .crm-section {
+      background-color: #071d12;
+      background-image:
+        radial-gradient(circle at 92% 10%, rgba(245, 166, 35, 0.14) 0%, rgba(245, 166, 35, 0) 40%),
+        linear-gradient(160deg, #071d12 0%, #0b2b1b 100%);
+    }
+
     .slide-section {
       scroll-margin-top: 80px;
+    }
+
+    .progress-bar {
+      background: linear-gradient(90deg, #05502c 0%, #1a7347 65%, #f5a623 100%);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .dot-item.active {
+      background-color: #f5a623;
+      box-shadow: 0 0 0 4px rgba(245, 166, 35, 0.25);
+      transform: scale(1.2);
     }
   </style>
 </head>
 <body class="antialiased selection:bg-amber-200 selection:text-emerald-950">
 
+  <div class="fixed top-0 left-0 right-0 h-1 z-50 bg-slate-200/60">
+    <div id="readingProgress" class="progress-bar h-full w-0 transition-[width] duration-150"></div>
+  </div>
+
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <a href="./" class="flex items-center gap-3 shrink-0">
+      <a href="#portada" class="flex items-center gap-3 shrink-0">
         <img src="data:image/webp;base64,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" alt="Colegio Bilingüe Montessori Cali" class="h-10 w-auto object-contain">
         <div class="hidden sm:block border-l border-slate-300 pl-3">
           <div class="text-xs font-bold uppercase tracking-wider text-[#05502c]">Equipo directivo</div>
-          <div class="text-xs text-slate-600">Portal de entregables</div>
+          <div class="text-xs text-slate-600">Tablero de implementación</div>
         </div>
       </a>
-      <nav class="flex items-center gap-2">
-        <a href="./admisiones/" class="px-3.5 py-2 rounded-lg bg-[#05502c] text-white text-xs font-bold hover:bg-[#115232] transition">
-          Ver flujo de admisiones
+      <nav class="flex items-center gap-1.5 overflow-x-auto py-1">
+        <a href="#proyectos" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-emerald-50 hover:text-[#05502c] transition whitespace-nowrap">01 Proyectos</a>
+        <a href="#hoja-de-ruta" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-emerald-50 hover:text-[#05502c] transition whitespace-nowrap">02 Hoja de ruta</a>
+        <a href="#ideas" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-emerald-50 hover:text-[#05502c] transition whitespace-nowrap">03 Ideas</a>
+        <a href="#guias" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-emerald-50 hover:text-[#05502c] transition whitespace-nowrap">04 Guías</a>
+        <a href="./admisiones/" class="ml-1 px-3.5 py-1.5 rounded-lg bg-[#05502c] text-white text-xs font-bold hover:bg-[#115232] transition whitespace-nowrap">
+          Flujo admisiones
         </a>
       </nav>
     </div>
   </header>
 
-  <section class="hero-section text-white relative overflow-hidden">
+  <aside aria-label="Navegación rápida" class="hidden xl:flex fixed right-5 top-1/2 -translate-y-1/2 z-30 flex-col gap-3 bg-white/90 backdrop-blur border border-slate-200 px-2 py-3 rounded-full shadow-md">
+    <a href="#portada" data-dot="portada" title="Portada" class="dot-item w-2.5 h-2.5 rounded-full bg-slate-300 hover:bg-[#05502c] transition"></a>
+    <a href="#proyectos" data-dot="proyectos" title="01 Proyectos activos" class="dot-item w-2.5 h-2.5 rounded-full bg-slate-300 hover:bg-[#05502c] transition"></a>
+    <a href="#hoja-de-ruta" data-dot="hoja-de-ruta" title="02 Hoja de ruta" class="dot-item w-2.5 h-2.5 rounded-full bg-slate-300 hover:bg-[#05502c] transition"></a>
+    <a href="#ideas" data-dot="ideas" title="03 Banco de ideas" class="dot-item w-2.5 h-2.5 rounded-full bg-slate-300 hover:bg-[#05502c] transition"></a>
+    <a href="#guias" data-dot="guias" title="04 Guías operativas" class="dot-item w-2.5 h-2.5 rounded-full bg-slate-300 hover:bg-[#05502c] transition"></a>
+  </aside>
+
+  <section id="portada" class="slide-section hero-section text-white relative overflow-hidden">
     <div class="hero-grid-overlay absolute inset-0 pointer-events-none"></div>
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
-      <div class="max-w-3xl space-y-5">
-        <div class="inline-flex items-center bg-white px-5 py-2.5 rounded-2xl shadow-lg">
-          <img src="data:image/webp;base64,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" alt="Colegio Bilingüe Montessori Cali" class="h-12 w-auto">
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-18">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex items-center bg-white px-5 py-2.5 rounded-2xl shadow-lg">
+            <img src="data:image/webp;base64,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" alt="Colegio Bilingüe Montessori Cali" class="h-12 w-auto">
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-[#f5a623] text-slate-950 text-xs font-extrabold uppercase tracking-wider">Uso interno directivo</span>
+            <span class="px-3 py-1 rounded-full bg-white/15 border border-white/30 text-white text-xs font-semibold">Mapa de solución e implementación</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl font-extrabold leading-tight tracking-tight text-white">
+            Portal de entregables y hoja de ruta viva
+          </h1>
+          <p class="text-base text-emerald-50/95 leading-relaxed">
+            Espacio centralizado para dar seguimiento a los proyectos en marcha, revisar la hoja de ruta por fases, registrar ideas sin priorizar y consultar guías operativas por área.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a href="#proyectos" class="px-4 py-2.5 rounded-xl bg-[#f5a623] text-slate-950 text-xs font-extrabold hover:bg-amber-400 transition shadow-sm">
+              Ver proyectos activos
+            </a>
+            <a href="#hoja-de-ruta" class="px-4 py-2.5 rounded-xl bg-white/15 border border-white/30 text-white text-xs font-bold hover:bg-white/25 transition">
+              Explorar hoja de ruta
+            </a>
+            <a href="#ideas" class="px-4 py-2.5 rounded-xl bg-white/10 border border-white/20 text-emerald-50 text-xs font-bold hover:bg-white/20 transition">
+              Banco de ideas
+            </a>
+          </div>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="px-3 py-1 rounded-full bg-[#f5a623] text-slate-950 text-xs font-extrabold uppercase tracking-wider">Uso interno directivo</span>
-          <span class="px-3 py-1 rounded-full bg-white/15 border border-white/30 text-white text-xs font-semibold">Optimización de procesos</span>
+
+        <div class="lg:col-span-5 grid grid-cols-2 gap-3.5">
+          <div class="rounded-2xl bg-[#032b17]/75 border border-white/15 p-5 backdrop-blur-sm">
+            <div class="text-xs font-semibold text-emerald-200 uppercase tracking-wider">Hoja de ruta</div>
+            <div class="text-3xl font-extrabold text-[#f5a623] mt-1 tabular-nums">18</div>
+            <div class="text-xs text-emerald-100/90 mt-1">Fases definidas (0 a 17) en horizonte de 21 meses</div>
+          </div>
+          <div class="rounded-2xl bg-[#032b17]/75 border border-white/15 p-5 backdrop-blur-sm">
+            <div class="text-xs font-semibold text-emerald-200 uppercase tracking-wider">En ejecución</div>
+            <div class="text-3xl font-extrabold text-white mt-1 tabular-nums">3</div>
+            <div class="text-xs text-emerald-100/90 mt-1">Cerebro institucional, Admisiones y preparación Meta</div>
+          </div>
+          <div class="rounded-2xl bg-[#032b17]/75 border border-white/15 p-5 backdrop-blur-sm">
+            <div class="text-xs font-semibold text-emerald-200 uppercase tracking-wider">Ideas abiertas</div>
+            <div class="text-3xl font-extrabold text-[#f5a623] mt-1 tabular-nums">4</div>
+            <div class="text-xs text-emerald-100/90 mt-1">Iniciativas registradas sin priorizar</div>
+          </div>
+          <div class="rounded-2xl bg-[#032b17]/75 border border-white/15 p-5 backdrop-blur-sm">
+            <div class="text-xs font-semibold text-emerald-200 uppercase tracking-wider">Entregables web</div>
+            <div class="text-3xl font-extrabold text-white mt-1 tabular-nums">2</div>
+            <div class="text-xs text-emerald-100/90 mt-1">Admisiones (VSM + CRM) y guía Meta pre-vacaciones</div>
+          </div>
         </div>
-        <h1 class="text-3xl sm:text-4xl font-extrabold leading-tight tracking-tight text-white">
-          Portal de artefactos para el equipo directivo
-        </h1>
-        <p class="text-base text-emerald-50/95 leading-relaxed">
-          Espacio centralizado con los mapas de flujo de valor, propuestas de mejora y tableros operativos preparados para revisión con Rectoría y las áreas del colegio.
-        </p>
       </div>
     </div>
   </section>
 
-  <section class="slide-section py-14 bg-white border-b border-slate-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="mb-8">
-        <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-bold uppercase tracking-wider mb-2">Entregables publicados</span>
-        <h2 class="text-2xl font-extrabold text-slate-900">Proyectos activos</h2>
+  <section id="proyectos" class="slide-section py-14 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-bold uppercase tracking-wider mb-2">Sección 01 | Entregables y frentes activos</span>
+          <h2 class="text-2xl font-extrabold text-slate-900">Proyectos activos</h2>
+        </div>
+        <p class="text-xs text-slate-600 max-w-md">
+          Frentes de trabajo actualmente abiertos con Rectoría y las áreas operativas del colegio.
+        </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <a href="./admisiones/" class="group rounded-2xl border-2 border-[#05502c] bg-emerald-50/40 p-6 shadow-sm hover:shadow-lg transition flex flex-col justify-between">
+        <div class="rounded-2xl border border-emerald-200 bg-emerald-50/30 p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-[#115232] text-white text-xs font-bold">00 | Fundación</span>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-extrabold">En marcha</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900">
+              Cerebro institucional y base de conocimiento
+            </h3>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+              Repositorio institucional en GitHub con fuentes oficiales verificadas (PEI, Manual de Convivencia, SGI, Matriz Legal y sitio web) compiladas en una wiki interna para directivas y agentes.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-emerald-200/80 flex items-center justify-between text-xs text-emerald-900 font-semibold">
+            <span>Fase 0 operativa</span>
+            <span>Actualización continua</span>
+          </div>
+        </div>
+
+        <a href="./admisiones/" class="group rounded-2xl border-2 border-[#05502c] bg-emerald-50/50 p-6 shadow-sm hover:shadow-lg transition flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
               <span class="px-2.5 py-1 rounded-lg bg-[#05502c] text-white text-xs font-bold">01 | Admisiones</span>
@@ -132,10 +236,136 @@
     </div>
   </section>
 
-  <section class="slide-section py-14 bg-slate-50 border-b border-slate-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section id="hoja-de-ruta" class="slide-section crm-section py-16 text-white border-b border-emerald-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+        <div class="max-w-3xl">
+          <span class="inline-block px-3 py-1 rounded-full bg-[#f5a623] text-slate-950 text-xs font-extrabold uppercase tracking-wider mb-3">Sección 02 | Visión integral</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Hoja de ruta viva de implementación</h2>
+          <p class="text-sm text-emerald-100/90 mt-2 leading-relaxed">
+            Plan adaptativo en ciclos de 1 a 2 meses. La Fase 0 es base obligatoria; el orden de las siguientes fases puede ajustarse con Rectoría según aprendizajes y prioridades de cada periodo escolar.
+          </p>
+        </div>
+
+        <div id="roadmapFilters" class="flex flex-wrap gap-2">
+          <button type="button" data-filter="all" class="roadmap-filter px-3.5 py-2 rounded-xl text-xs font-extrabold bg-[#f5a623] text-slate-950 transition">
+            Todas (18)
+          </button>
+          <button type="button" data-filter="actual" class="roadmap-filter px-3.5 py-2 rounded-xl text-xs font-bold bg-white/10 text-emerald-50 border border-white/20 hover:bg-white/20 transition">
+            En curso (0 a 2)
+          </button>
+          <button type="button" data-filter="ciclo1" class="roadmap-filter px-3.5 py-2 rounded-xl text-xs font-bold bg-white/10 text-emerald-50 border border-white/20 hover:bg-white/20 transition">
+            Ciclo 2026-2027 (3 a 8)
+          </button>
+          <button type="button" data-filter="ciclo2" class="roadmap-filter px-3.5 py-2 rounded-xl text-xs font-bold bg-white/10 text-emerald-50 border border-white/20 hover:bg-white/20 transition">
+            Ciclo 2027-2028 (9 a 17)
+          </button>
+        </div>
+      </div>
+
+      <div id="roadmapGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </div>
+  </section>
+
+  <section id="ideas" class="slide-section py-14 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="mb-8 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div class="max-w-3xl">
+          <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold uppercase tracking-wider mb-2">Sección 03 | Exploración abierta</span>
+          <h2 class="text-2xl font-extrabold text-slate-900">Banco de ideas sin priorizar</h2>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            Oportunidades detectadas en conversaciones con las áreas y opciones futuras del plan que todavía no tienen fecha ni fase asignada. Se documentan aquí para evaluarlas en conjunto cuando cambien las prioridades.
+          </p>
+        </div>
+        <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold text-slate-700 shrink-0">
+          <span class="w-2 h-2 rounded-full bg-[#f5a623]"></span>
+          <span>Sin orden de prioridad asignado</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <article class="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-bold">Bienestar estudiantil, Psicología y Jurídica</span>
+              <span class="px-2.5 py-1 rounded-full bg-slate-200 text-slate-700 text-xs font-bold">Sin priorizar</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900">
+              Documentación legal y seguimiento de debido proceso
+            </h3>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+              Apoyo asistido para redactar correos, comunicados formales y documentos legales dirigidos a las familias durante rutas de bienestar estudiantil, cubriendo casos dinámicos o excepcionales donde las plantillas fijas no bastan.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-200 text-xs text-slate-500 font-semibold">
+            Origen: necesidad operativa detectada en Bienestar Estudiantil y Gestión Jurídica
+          </div>
+        </article>
+
+        <article class="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-bold">Comunicaciones y Soporte Técnico / TI</span>
+              <span class="px-2.5 py-1 rounded-full bg-slate-200 text-slate-700 text-xs font-bold">Sin priorizar</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900">
+              Revisión técnica y rediseño del sitio web institucional
+            </h3>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+              Evaluación de mantenimiento del portal web actual y acompañamiento en el diseño de una nueva página institucional más clara y actualizada para familias y aspirantes.
+            </p>
+            <div class="mt-3 rounded-xl bg-amber-50 border border-amber-200 px-3.5 py-2.5 text-xs text-amber-950 leading-relaxed">
+              <strong class="font-bold">Nota de alcance:</strong> se puede apoyar la investigación inicial y el diseño de una nueva web institucional, levantando la mano de forma oportuna si la remediación técnica o de seguridad requiere un profesional externo especializado.
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-200 text-xs text-slate-500 font-semibold">
+            Origen: revisión de presencia digital y estado actual de mantenimiento web
+          </div>
+        </article>
+
+        <article class="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-800 text-xs font-bold">Servicios escolares y Cocina</span>
+              <span class="px-2.5 py-1 rounded-full bg-slate-200 text-slate-700 text-xs font-bold">Sin priorizar</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900">
+              Sincronización diaria de asistencia con cocina
+            </h3>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+              Flujo liviano de reporte matutino que consolida asistencia y calcula automáticamente las raciones del día para comunicarlas sin fricción al equipo de cocina.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-200 text-xs text-slate-500 font-semibold">
+            Origen: mejoras futuras no programadas de la hoja de ruta
+          </div>
+        </article>
+
+        <article class="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-800 text-xs font-bold">Formación docente y Escuela de Padres</span>
+              <span class="px-2.5 py-1 rounded-full bg-slate-200 text-slate-700 text-xs font-bold">Sin priorizar</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900">
+              Academia en línea Montessori y de psicología
+            </h3>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+              Plataforma de video en línea para formación continua del equipo docente en filosofía Montessori y contenidos formativos para escuela de padres.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-200 text-xs text-slate-500 font-semibold">
+            Origen: mejoras futuras no programadas (candidata para receso escolar)
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="guias" class="slide-section py-14 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
       <div class="mb-8">
-        <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold uppercase tracking-wider mb-2">Capacitación y soporte operativo</span>
+        <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-bold uppercase tracking-wider mb-2">Sección 04 | Capacitación y soporte operativo</span>
         <h2 class="text-2xl font-extrabold text-slate-900">Guías operativas por área</h2>
       </div>
 
@@ -150,7 +380,7 @@
               Ordenamiento de Meta Business antes del receso
             </h3>
             <p class="text-xs text-slate-600 mt-2 leading-relaxed">
-              Corrección del filtro de métricas en Administrador de Anuncios, ingreso directo a Meta Business Suite y checklist de 5 verificaciones para arranque en enero.
+              Corrección del filtro de métricas en Administrador de Anuncios, ingreso directo a Meta Business Suite y lista de 5 verificaciones para arranque en enero.
             </p>
           </div>
           <div class="mt-5 pt-4 border-t border-slate-200 flex items-center justify-between text-xs font-bold text-[#05502c]">
@@ -167,12 +397,260 @@
       <div class="flex items-center gap-3">
         <img src="data:image/webp;base64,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" alt="Colegio Bilingüe Montessori Cali" class="h-9 w-auto">
         <div class="text-xs text-slate-600 border-l border-slate-300 pl-3">
-          Portal operativo | Colegio Bilingüe Montessori Cali
+          Tablero de implementación | Colegio Bilingüe Montessori Cali
         </div>
       </div>
       <span class="text-xs text-slate-500">Acceso directo por enlace (no indexado en buscadores)</span>
     </div>
   </footer>
 
+  <script>
+    const ROADMAP_PHASES = [
+      {
+        num: "Fase 0",
+        group: "actual",
+        status: "En curso",
+        period: "Septiembre 2026",
+        title: "Cerebro institucional y base operativa",
+        summary: "Repositorio central en GitHub para consolidar documentación institucional y entrenar a directivas en flujos de trabajo asistidos por agentes.",
+        link: "#proyectos"
+      },
+      {
+        num: "Fase 1",
+        group: "actual",
+        status: "En curso",
+        period: "Octubre 2026",
+        title: "Seguimiento de aspirantes y CRM de admisiones",
+        summary: "Despliegue del CRM de admisiones para capturar familias interesadas del próximo ciclo y responder consultas tempranas en menos de 5 minutos.",
+        link: "./admisiones/"
+      },
+      {
+        num: "Fase 2",
+        group: "actual",
+        status: "En curso",
+        period: "Noviembre 2026",
+        title: "Embudo de admisiones y procesamiento ágil",
+        summary: "Panel operativo para Secretaría Académica y Admisiones orientado a validar expedientes, automatizar recordatorios de visitas y reducir el ciclo a menos de 5 días.",
+        link: "./admisiones/"
+      },
+      {
+        num: "Fase 3",
+        group: "ciclo1",
+        status: "Planificado",
+        period: "Diciembre 2026",
+        title: "Bienestar docente y escudo administrativo",
+        summary: "Automatización de comunicaciones administrativas con padres y despliegue del asistente PIAR/DUA para liberar tiempo pedagógico de los guías de aula."
+      },
+      {
+        num: "Fase 4",
+        group: "ciclo1",
+        status: "Planificado",
+        period: "Enero 2027",
+        title: "Compras inteligentes",
+        summary: "Extracción y categorización automática de solicitudes de compras desde Excel y WhatsApp hacia una base centralizada para el inicio de ciclo."
+      },
+      {
+        num: "Fase 5",
+        group: "ciclo1",
+        status: "Planificado",
+        period: "Febrero a marzo 2027",
+        title: "Sistema de gestión de psicología",
+        summary: "Estación de trabajo para el Departamento de Psicología orientada a agilizar actas y rutas de atención, con alcance detallado junto al área."
+      },
+      {
+        num: "Fase 6",
+        group: "ciclo1",
+        status: "Planificado",
+        period: "Abril 2027",
+        title: "Cuentas por pagar (facturas OCR)",
+        summary: "Lectura automatizada de correos y facturas de proveedores para acelerar la radicación y el procesamiento de pagos."
+      },
+      {
+        num: "Fase 7",
+        group: "ciclo1",
+        status: "Planificado",
+        period: "Mayo 2027",
+        title: "Planificación curricular longitudinal",
+        summary: "Estandarización y continuidad de logros y planes curriculares año tras año para evitar rehacer la planeación desde cero."
+      },
+      {
+        num: "Fase 8",
+        group: "ciclo1",
+        status: "Planificado",
+        period: "Junio a julio 2027",
+        title: "Embudos de gestión estudiantil e integración Phidias",
+        summary: "Integración de calificaciones y procesos académicos con Phidias para reducir la carga manual de registro docente."
+      },
+      {
+        num: "Fase 9",
+        group: "ciclo2",
+        status: "Planificado",
+        period: "Agosto a septiembre 2027",
+        title: "Puente de consolidación Manager ERP",
+        summary: "Conexión automatizada de archivos planos entre Phidias, Siigo y el esquema de Manager ERP para reducir cruces contables manuales."
+      },
+      {
+        num: "Fase 10",
+        group: "ciclo2",
+        status: "Planificado",
+        period: "Octubre 2027",
+        title: "Manejo de incidentes y comportamiento",
+        summary: "Interfaz por voz en estaciones de trabajo para registrar incidentes y reportes de convivencia de forma oportuna y trazable."
+      },
+      {
+        num: "Fase 11",
+        group: "ciclo2",
+        status: "Planificado",
+        period: "Noviembre 2027",
+        title: "Seguridad en transporte y salida",
+        summary: "Levantamiento y digitalización del control de salida escolar y validación de personas autorizadas mediante registro de cédula."
+      },
+      {
+        num: "Fase 12",
+        group: "ciclo2",
+        status: "Planificado",
+        period: "Diciembre 2027",
+        title: "Analítica biométrica de nómina",
+        summary: "Procesamiento automático de registros de reloj biométrico para calcular novedades de tardanzas y ausencias en nómina."
+      },
+      {
+        num: "Fase 13",
+        group: "ciclo2",
+        status: "Planificado",
+        period: "Enero 2028",
+        title: "Cumplimiento SG-SST",
+        summary: "Alertas preventivas de incidentes y borradores documentales para el seguimiento normativo de seguridad y salud en el trabajo."
+      },
+      {
+        num: "Fase 14",
+        group: "ciclo2",
+        status: "Planificado",
+        period: "Febrero 2028",
+        title: "Mesa de ayuda técnica a padres",
+        summary: "Enrutamiento automático de incidencias técnicas de familias hacia Soporte Técnico / TI para evitar triangulación entre áreas."
+      },
+      {
+        num: "Fase 15",
+        group: "ciclo2",
+        status: "Planificado",
+        period: "Marzo 2028",
+        title: "Control de ingresos extracurriculares",
+        summary: "Registro centralizado de pagos de salidas, viajes y eventos para dar trazabilidad financiera completa a actividades complementarias."
+      },
+      {
+        num: "Fase 16",
+        group: "ciclo2",
+        status: "Planificado",
+        period: "Abril 2028",
+        title: "Tablero de P&G en vivo",
+        summary: "Observabilidad financiera con lectura consolidada y narrativa ejecutiva actualizada para la Junta Directiva."
+      },
+      {
+        num: "Fase 17",
+        group: "ciclo2",
+        status: "Planificado",
+        period: "Mayo 2028",
+        title: "Análisis de desempeño docente",
+        summary: "Síntesis cualitativa de evaluaciones docentes para apoyar indicadores de mejora continua y formación institucional."
+      }
+    ];
+
+    const roadmapGrid = document.getElementById("roadmapGrid");
+    const filterButtons = document.querySelectorAll(".roadmap-filter");
+
+    function renderRoadmap(filterKey) {
+      const items = filterKey === "all"
+        ? ROADMAP_PHASES
+        : ROADMAP_PHASES.filter((item) => item.group === filterKey);
+
+      roadmapGrid.innerHTML = items.map((item) => {
+        const isActive = item.group === "actual";
+        const badgeClass = isActive
+          ? "bg-[#f5a623] text-slate-950 font-extrabold"
+          : "bg-white/10 text-emerald-100 border border-white/15 font-semibold";
+        const cardBorder = isActive
+          ? "border-[#f5a623]/60 bg-[#0d3320]/90"
+          : "border-white/15 bg-[#032b17]/65";
+
+        const actionHtml = item.link
+          ? `<a href="${item.link}" class="inline-flex items-center gap-1 text-xs font-bold text-[#f5a623] hover:text-amber-300 transition mt-4 pt-3 border-t border-white/10">Ver entregable &rarr;</a>`
+          : `<div class="text-xs text-emerald-200/75 mt-4 pt-3 border-t border-white/10">${item.period}</div>`;
+
+        return `
+          <div class="rounded-2xl border ${cardBorder} p-5 flex flex-col justify-between transition hover:border-emerald-400/50">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-lg bg-white/10 text-white text-xs font-bold">${item.num}</span>
+                <span class="px-2.5 py-1 rounded-full text-xs ${badgeClass}">${item.status}</span>
+              </div>
+              <h3 class="text-sm font-extrabold text-white leading-snug">${item.title}</h3>
+              <p class="text-xs text-emerald-100/85 mt-2 leading-relaxed">${item.summary}</p>
+            </div>
+            ${actionHtml}
+          </div>
+        `;
+      }).join("");
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.filter;
+        filterButtons.forEach((b) => {
+          b.className = "roadmap-filter px-3.5 py-2 rounded-xl text-xs font-bold bg-white/10 text-emerald-50 border border-white/20 hover:bg-white/20 transition";
+        });
+        btn.className = "roadmap-filter px-3.5 py-2 rounded-xl text-xs font-extrabold bg-[#f5a623] text-slate-950 transition";
+        renderRoadmap(key);
+      });
+    });
+
+    renderRoadmap("all");
+
+    const progressEl = document.getElementById("readingProgress");
+    const sections = document.querySelectorAll("section[id]");
+    const dots = document.querySelectorAll("[data-dot]");
+
+    function updateScrollUI() {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      progressEl.style.width = `${pct}%`;
+
+      let currentId = "portada";
+      sections.forEach((sec) => {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top <= 140) {
+          currentId = sec.id;
+        }
+      });
+      dots.forEach((dot) => {
+        dot.classList.toggle("active", dot.dataset.dot === currentId);
+      });
+    }
+
+    window.addEventListener("scroll", updateScrollUI, { passive: true });
+    updateScrollUI();
+
+    const revealEls = document.querySelectorAll(".reveal");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      },
+      { threshold: 0.01, rootMargin: "0px 0px 140px 0px" }
+    );
+
+    revealEls.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight + 140) {
+        el.style.transition = "none";
+        el.classList.add("visible");
+      } else {
+        observer.observe(el);
+      }
+    });
+  </script>
 </body>
 </html>
